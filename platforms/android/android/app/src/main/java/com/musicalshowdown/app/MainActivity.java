@@ -3,6 +3,7 @@ package com.musicalshowdown.app;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,6 +34,8 @@ public class MainActivity extends BridgeActivity {
             v.setPadding(barras.left, barras.top, barras.right, Math.max(barras.bottom, teclado.bottom));
             return WindowInsetsCompat.CONSUMED;
         });
+        // Mantener la pantalla encendida durante las partidas y el modo control (se apaga sola al salir de la app).
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ocultarBarras();
     }
 

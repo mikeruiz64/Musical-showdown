@@ -16,14 +16,14 @@
 |---|---|
 | Nombre de la app | Musical Showdown |
 | Identificador (`applicationId`) | `com.musicalshowdown.app` |
-| Versión actual | 1.26 (`versionName`); se sube con `npm run android:release` |
-| Archivo para subir | `dist/MusicalShowdown-v<versión>.aab` (firmado con la clave del proyecto) |
+| Versión actual | 1.34 (`versionCode` 35); se sube con `npm run android:release` |
+| Archivo para subir | `dist/MusicalShowdown-v1.34.aab` (firmado con la clave del proyecto, SHA-256 `e0e0a02fde8d1be8bb9a7d7af7b7aae97aa43874bad4d59da848686b6ef5d730`) |
 | Tipo | Juego, categoría Música (o Trivia / Fiesta, la que Play ofrezca) |
 | Gratis o de pago | Gratis (con suscripción Premium opcional) |
 | Correo de contacto | showdownmusical@gmail.com |
 | Política de privacidad | https://mikeruiz64.github.io/Musical-showdown/privacidad/ |
 | Términos de uso | https://mikeruiz64.github.io/Musical-showdown/privacidad/#parte-2 |
-| País del desarrollador | Colombia (provisional; nombre del estudio pendiente) |
+| Titular / País del desarrollador | Michael Steven Ruiz Diaz · Colombia (cuenta individual) |
 
 ## 1. Contenido de la app (App content)
 
@@ -38,12 +38,10 @@
 | Anuncios: ID de publicidad | **[AdMob] Sí**, la app usa el ID de publicidad, para **publicidad**. |
 | Clasificación de contenido | Cuestionario IARC (sección 3). |
 
-**Aviso — público objetivo y niños.** La descripción habla de «amigos y familia» y el
-catálogo es apto para toda la familia, mientras que el público declarado es 13+.
-Si Play considera que la app atrae a menores de 13, aplicaría la política de
-**Familias** (reglas estrictas para anuncios y datos). Para evitarlo: no marcar
-menores de 13, no usar imágenes ni textos pensados para niños, y revisar la
-descripción larga de la ficha. Es una decisión a vigilar, no un problema hoy.
+**Público objetivo (13+ — revisado el 07-12-2026).** La descripción larga ya usa
+«amigos y en reuniones» (se quitó «familia») para ser coherente con el público
+declarado 13+ y evitar caer en la política de **Familias** de Google Play. No
+marcar menores de 13 ni usar imágenes pensadas para niños.
 
 ## 2. Seguridad de los datos (Data safety)
 
@@ -92,7 +90,7 @@ Categoría: **Juego**.
 |---|---|
 | Violencia, sangre, miedo | No |
 | Sexo, desnudez | No |
-| Lenguaje vulgar | No (el juego no muestra letras; solo título de canción y una palabra) |
+| Lenguaje vulgar | No (el juego nunca muestra letras: solo título de canción y una palabra del coro; incluso con 🔥 Modo sin filtro activado en Premium tras confirmación +18, siguen mostrándose únicamente títulos reales y una palabra) |
 | Drogas, alcohol, tabaco | No |
 | Apuestas | No |
 | Discriminación | No |
@@ -114,7 +112,7 @@ Lista comprobada el 28-10-2026 en el manifiesto ya combinado de la versión de l
 | `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` | Escuchar si alguien canta (solo volumen); función de pago | Sí |
 | `POST_NOTIFICATIONS` | Avisos de versiones y novedades (Android 13+) | Sí |
 | `com.android.vending.BILLING` | Suscripción Premium | — |
-| `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `com.google.android.c2dm.permission.RECEIVE` | Los suman Capacitor y Firebase (estado de red, notificaciones). Son permisos normales | — |
+| `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `VIBRATE`, `com.google.android.c2dm.permission.RECEIVE` | Permisos normales: estado de red, pantalla encendida, vibración háptica y notificaciones | — |
 | **[AdMob]** `com.google.android.gms.permission.AD_ID` | ID de publicidad para anuncios | — |
 
 Ninguno de estos está entre los permisos restringidos que piden un formulario
@@ -123,25 +121,26 @@ especial (SMS, registro de llamadas, ubicación en segundo plano, todos los arch
 ## 5. Suscripción Premium
 
 - Producto: suscripción con identificador `premium` (el que lee `compras.js`).
-- El precio sale de la tienda; el juego no lo guarda. Falta decidir los planes
-  (mensual, anual…) y los precios: ver `PENDIENTES.md`.
+- **Planes base y precios confirmados (03-12-2026):**
+  - `mensual` (período `P1M`): **1,99 USD / mes** + oferta de **prueba gratis de 7 días** (`P7D`).
+  - `anual` (período `P1Y`): **14,99 USD / año** + oferta de **prueba gratis de 7 días** (`P7D`).
+  - El precio final en cada moneda sale de Google Play; el juego no guarda precios fijos.
 - Play exige que, antes de comprar, la app muestre claramente precio, periodo,
-  que se renueva sola y cómo cancelar. Revisar `screens/premium.js` para que lo
-  diga, y que los términos de uso (sección 4) coincidan.
+  que se renueva sola y cómo cancelar (ya incluido en `screens/premium.js` y
+  en los términos de uso, sección 4).
 - Para probar: agregar el correo del probador en «Probadores de licencias».
 
 ## 6. Ficha de la tienda
 
 - Textos, ícono y capturas: `TIENDAS.md` y `tiendas/imagenes/`.
-- Imagen destacada 1024 × 500 y capturas de celular: ya preparadas.
-- Descripción larga: contiene «amigos y familia»; ver el aviso del apartado 1.
+- Imagen destacada `destacada-1024x500.png` (1024 × 500) y 6 capturas de celular `celular-1-inicio.png` a `celular-6-podio.png` (1080 × 2400): actualizadas el **07-12-2026** con «Escenario nocturno», logo nuevo y `v1.34`.
+- Descripción larga: ajustada el 07-12-2026 a «amigos y en reuniones» (coherente con público 13+).
 
 ## 7. Antes de lanzar
 
-- Las cuentas de desarrollador personales nuevas suelen tener que pasar por
-  **pruebas cerradas** con un mínimo de probadores durante cierto tiempo antes de
-  publicar en producción. Confirmar los números exactos en la Play Console.
-- Subir primero a **prueba interna** para comprobar compras y notificaciones.
+- **Play App Signing (decisión confirmada el 07-12-2026):** subir la **clave propia del proyecto** (`platforms/android/keystore/musical-showdown.jks`) usando la herramienta PEPK que da Google Play Console, para conservar la misma firma SHA-256 que los APK de GitHub y evitar conflictos al actualizar.
+- Las cuentas de desarrollador personales nuevas deben pasar por **pruebas cerradas** (12+ probadores activos durante 14 días continuos; invitar 15–20) antes de publicar en producción.
+- Subir primero `dist/MusicalShowdown-v1.34.aab` a **prueba interna** para comprobar compras y notificaciones.
 - Verificar que `google-services.json` esté (notificaciones) y que el `.aab` salga
   firmado con la clave del proyecto (`npm run android:release`).
 - Releer este archivo contra la política: si algo no coincide, corregir ambos.

@@ -11,14 +11,14 @@
 | Campo | Valor |
 |---|---|
 | Nombre | Musical Showdown |
-| Desarrollador | Musical Showdown (cuenta individual; el nombre del estudio y su país definitivo están pendientes, provisional: Colombia) |
+| Desarrollador | Michael Steven Ruiz Diaz · Colombia (cuenta individual; nombre comercial de estudio opcional para el futuro) |
 | Correo de contacto | showdownmusical@gmail.com |
 | Política de privacidad | https://mikeruiz64.github.io/Musical-showdown/privacidad/ |
 | Términos de uso | La misma página (Parte II: https://mikeruiz64.github.io/Musical-showdown/privacidad/#parte-2) |
 | Categoría | Juegos → Música (Galaxy: "Juegos / Música"; Microsoft: "Juegos > Música") |
 | Clasificación por edad | La da el cuestionario (ver abajo): sin violencia ni chat; **con compras** (Premium) y, cuando AdMob esté activo, **con anuncios** en la versión gratis de Android |
 | Público objetivo | Adolescentes y adultos (no dirigido a menores de 13 años; usuario, 27-10-2026) |
-| Precio | Gratis. Android: suscripción opcional **Premium** (Alternativo 2, escuchar el canto, devolver relevos en los equipos y sin anuncios) y, cuando estén activos, anuncios no personalizados (AdMob) solo en la versión gratis. La demo de PC es gratis, sin compras ni anuncios |
+| Precio | Gratis. Android: suscripción opcional **Premium** (los 7 géneros extra, 🔥 Modo sin filtro +18, Alternativo 2, escuchar el canto, devolver relevos en los equipos y sin anuncios) y, cuando estén activos, anuncios no personalizados (AdMob) solo en la versión gratis. La demo de PC es gratis, sin compras ni anuncios |
 | Idioma | Español |
 | Ícono | `src/icons/icon-512.png` (512 × 512, a sangre y sin transparencia: la tienda le aplica su forma; original en `tiendas/logo/logo.svg`) |
 | Imágenes | `tiendas/imagenes/` (ver "Imágenes") |
@@ -29,7 +29,7 @@
 
 ## Descripción larga
 
-> 🎤 **Musical Showdown** es el juego de fiesta para cantar con amigos y familia.
+> 🎤 **Musical Showdown** es el juego de fiesta para cantar con amigos y en reuniones.
 >
 > El juego muestra una palabra, como "corazón", "bailando" o "noche", y quien
 > primero canta una canción que la tenga se lleva los puntos. ¡Gana el primero
@@ -61,10 +61,10 @@
 
 ## Novedades de esta versión (para "Qué hay de nuevo")
 
-> • Celular + PC: usa la PC como pantalla grande y el celular como control.
-> • Casi 200 canciones en 10 géneros.
-> • Los puntos de cada ronda, animados.
-> • Reloj más grande y cuenta regresiva en las dos pantallas.
+> • Nuevo diseño «Escenario nocturno» y logo renovado.
+> • 200 canciones en 10 géneros, listas rápidas de jugadores e historial con récords.
+> • Auto-guardado de partida en curso y respuesta háptica al jugar.
+> • Celular + PC en la misma Wi-Fi: usa la PC como pantalla grande y el celular como control.
 
 ## Permisos y por qué se piden
 
@@ -117,27 +117,28 @@ versión de PC no llevan anuncios.
 
 ## Imágenes
 
-En `tiendas/imagenes/` (generadas con capturas del juego):
-- **Celular** (vertical, 1080 × 2400 aprox.): inicio, configurar partida,
-  ronda, "¡X canta!", resultado con puntos, podio.
-- **PC** (1920 × 1080): las mismas pantallas y "Vincular celular".
-- **Imagen destacada** 1024 × 500 (Google Play; Galaxy la acepta como portada).
+En `tiendas/imagenes/` (actualizadas el 07-12-2026 con «Escenario nocturno», logo nuevo y v1.34):
+- **Celular** (vertical, 1080 × 2400): `celular-1-inicio.png` a `celular-6-podio.png` (inicio, configurar partida, ronda, "¡X canta!", resultado con puntos, podio).
+- **PC** (1920 × 1080): las mismas pantallas y "Vincular celular" (en `tiendas/imagenes/demo/` están las 7 actualizadas para la Demo de Microsoft Store).
+- **Imagen destacada** `destacada-1024x500.png` (1024 × 500, Google Play).
 
 ## Demo gratis (Microsoft Store, producto aparte)
 
 | Campo | Valor |
 |---|---|
 | Nombre | Musical Showdown Demo |
-| Qué trae | Modo Clásico (Individual o en equipos) con 60 canciones de 3 géneros (pop, rock en español y reggaetón). Alternativo 1 se ve con candado y enlace a la versión completa. Sin escuchar el canto, sin anuncios. |
-| Paquete | `npm run build:store-demo` → `dist/store-demo/Musical Showdown.appx` |
-| Capturas | `tiendas/imagenes/demo/` (25-10-2026): `pc-1-inicio` a `pc-6-podio` y `pc-7-generos` (1920 × 1080, solo pop, rock y reggaetón, con la etiqueta "Versión · demo"). Para la Microsoft Store (Windows) sirven las de **PC**; las de celular (`celular-*`, 1082 × 2202) sobran salvo que se use en otra tienda. |
+| Store ID | `9NBLLWHPWS4K` *(quedará obsoleto al recrear el producto como **Juego** tras respuesta de soporte de Microsoft, 06-12-2026)* |
+| Identidad | `MusicalShowdown.16080089EAC08` · PFN `MusicalShowdown.16080089EAC08_xqwhhnd6b7nsp` *(quedará obsoleta; esperar nueva identidad de Partner Center antes de cambiar `platforms/desktop/tienda-microsoft-demo.json`)* |
+| Qué trae | Modo Clásico (Individual o en equipos) con 60 canciones de 3 géneros (pop, rock en español y reggaetón). Alternativo 1 y los 7 géneros extra se ven con candado. Sin escuchar el canto, sin anuncios, sin compras. |
+| Paquete | `npm run build:store-demo` → `dist/store-demo/Musical Showdown.appx` (`Version="1.33.1.0"`, idioma único `es`) |
+| Capturas | `tiendas/imagenes/demo/` (actualizadas 03-12-2026 con «Escenario nocturno»): `pc-1-inicio.png` a `pc-6-podio.png` y `pc-7-generos.png` (1920 × 1080). Para la Microsoft Store (Windows) subir estas 7 de **PC**. |
 
 **Descripción corta:**
 > Demo gratis: ¡sale una palabra y gana quien cante primero una canción que la tenga!
 
 **Descripción larga:**
 > 🎤 **Musical Showdown Demo** es la versión de prueba gratis del juego de fiesta
-> para cantar con amigos y familia.
+> para cantar con amigos y en reuniones.
 >
 > El juego muestra una palabra y quien primero canta una canción que la tenga
 > se lleva los puntos. ¡Gana el primero que llega al puntaje objetivo!

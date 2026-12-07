@@ -12,6 +12,7 @@ import { openSheet } from "./sheet.js";
 import { showToast } from "./modals.js";
 import { esDemo } from "../edicion.js";
 import { abrirVersionCompleta } from "./modesManual.js";
+import { registrarPartida } from "../historial.js";
 
 const MEDALS = { 1: "🥇", 2: "🥈", 3: "🥉" };
 // Orden en pantalla: 2.º a la izquierda, 1.º al centro (más alto), 3.º a la derecha.
@@ -38,6 +39,20 @@ export function screenResults() {
     const mvp = pickMvp(playersOf(name), state.contrib, state.answerTimes);
     return mvp.length ? `<div class="podium-mvp">⭐ MVP: ${mvp.map(escapeHtml).join(" y ")}</div>` : "";
   };
+
+  // Registra la partida una sola vez en el historial local al llegar al podio
+  if (!state.historySaved && state.winner) {
+    state.historySaved = true;
+    const mvps = grupal ? pickMvp(playersOf(state.winner), state.contrib, state.answerTimes) : [];
+    registrarPartida({
+      modo: c.mode,
+      batalla: c.battleType,
+      ganador: state.winner,
+      puntos: state.scores[state.winner] ?? 0,
+      mvps,
+      participantes: Object.keys(state.scores).length,
+    });
+  }
 
   const stepHtml = (place) => {
     const step = steps.find((s) => s.place === place);

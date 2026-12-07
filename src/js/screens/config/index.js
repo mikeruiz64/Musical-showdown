@@ -1,10 +1,12 @@
 import { espacioAnuncio } from "../../anuncios.js";
 import { state } from "../../state.js";
-import { el } from "../../utils.js";
+import { el, escapeHtml, titleCaseName } from "../../utils.js";
 import { render } from "../../router.js";
 import { saveLastConfig } from "../../settings.js";
 import { startNextRound, resetMatchTracking } from "../../gameLogic.js";
-import { openHelp, showWarning } from "../modals.js";
+import { openHelp, showWarning, showToast } from "../modals.js";
+import { openSheet } from "../sheet.js";
+import { leerListasJugadores, guardarListaJugadores, borrarListaJugadores, MAX_NOMBRE_LISTA } from "../../historial.js";
 import { muteButtonHTML } from "../../sound.js";
 import { svgIcono } from "../../iconosEmoji.js";
 import {
@@ -56,11 +58,12 @@ export function screenConfig() {
     <div class="card">
       <p class="config-summary">${isGroup ? "👥 Grupal" : "👤 Individual"} · ${modeName(c.mode)}</p>
       <div class="field">
-        <label class="fila-ayuda"><span>Jugadores <span class="players-count${typedCount < minPlayerRows(c.battleType) ? " falta" : ""}" id="players-count">${textoCuenta(typedCount, c.battleType)}</span></span>${botonAyuda("jugadores")}</label>
+        <label class="fila-ayuda"><span>Jugadores <span class="players-count${typedCount < minPlayerRows(c.battleType) ? " falta" : ""}" id="players-count">${textoCuenta(typedCount, c.battleType)}</span></span>${botonAyuda("jugadores")}<button type="button" class="saved-list-save pressable" id="btn-save-list" aria-label="Guardar lista de jugadores" title="Guardar lista de jugadores"${typedCount < 2 ? " hidden" : ""}>${svgIcono("save")}</button></label>
         <div id="players-list"></div>
         <p class="field-error" id="players-error" hidden></p>
         <button class="btn btn-secondary add-player-btn" id="add-player">${svgIcono("person_add")} Añadir jugador</button>
         ${typedCount > 0 ? `<button class="btn btn-secondary add-player-btn" id="clear-players">🗑 Borrar nombres</button>` : ""}
+        <div class="saved-lists" id="saved-lists"></div>
       </div>
 
       <div class="field">
@@ -93,7 +96,7 @@ export function screenConfig() {
   </div>`);
 
   // ---------- Jugadores (alta/baja, mayúsculas, aviso de Grupal) ----------
-  const playersSection = initPlayersSection(root, c);
+  const playersSection = initPlayersSection(root, c, { onChange: () => renderSavedLists() });
 
   // Si el modo no permite "Sin tiempo" y estaba elegido, se pone 30 seg.
   function fixRoundTimeForMode() {
@@ -105,6 +108,62 @@ export function screenConfig() {
 
   const clearBtn = root.querySelector("#clear-players");
   if (clearBtn) clearBtn.onclick = () => { c.players = fitPlayers([], c.battleType); render(); };
+
+  // ---------- Listas rápidas de jugadores ("Familia", "Amigos"…) ----------
+  const btnSave = root.querySelector("#btn-save-list");
+  if (btnSave) btnSave.onclick = () => {
+    const nombres = c.players.map(cleanName).filter(Boolean);
+    if (nombres.length < 2) { showWarning({ title: "Faltan jugadores", message: "Escribe al menos 2 nombres para guardar la lista." }); return; }
+    if (playersSection.refreshDuplicates()) { showWarning({ title: "Nombres repetidos", message: "Corrige los nombres repetidos antes de guardar la lista." }); return; }
+    const body = el(`<div class="saved-list-form">
+      <p class="small-note">Se guardarán ${nombres.length} jugadores en este dispositivo para cargarlos con un toque.</p>
+      <input type="text" id="list-name-input" maxlength="${MAX_NOMBRE_LISTA}" placeholder="Ej.: Familia, Amigos…" autocomplete="off">
+      <button type="button" class="btn btn-primary btn-block" id="list-name-ok">Guardar lista</button>
+    </div>`);
+    const close = openSheet({ title: "Guardar lista de jugadores", body });
+    const inp = body.querySelector("#list-name-input");
+    inp.oninput = () => { inp.value = titleCaseName(inp.value); };
+    const guardar = () => {
+      const res = guardarListaJugadores(inp.value, nombres);
+      if (!res) { inp.focus(); return; }
+      close();
+      renderSavedLists();
+      showToast(`Lista guardada: ${inp.value.trim()}`);
+    };
+    body.querySelector("#list-name-ok").onclick = guardar;
+    inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); guardar(); } };
+    requestAnimationFrame(() => inp.focus());
+  };
+
+  function renderSavedLists() {
+    const validos = c.players.map(cleanName).filter(Boolean);
+    if (btnSave) btnSave.hidden = validos.length < 2;
+    const box = root.querySelector("#saved-lists");
+    if (!box) return;
+    const listas = leerListasJugadores();
+    if (!listas.length) { box.innerHTML = ""; return; }
+    box.innerHTML = listas.map((l, i) => `
+      <span class="saved-list-chip">
+        <button type="button" class="saved-list-load" data-load-list="${i}" title="Cargar ${escapeHtml(l.nombre)}">👥 ${escapeHtml(l.nombre)} <small>(${l.jugadores.length})</small></button>
+        <button type="button" class="saved-list-del" data-del-list="${i}" aria-label="Borrar lista ${escapeHtml(l.nombre)}">✕</button>
+      </span>`).join("");
+
+    box.querySelectorAll("[data-load-list]").forEach((b) => (b.onclick = () => {
+      const lista = listas[Number(b.dataset.loadList)];
+      if (!lista) return;
+      c.players = fitPlayers([...lista.jugadores], c.battleType);
+      render();
+      showToast(`Lista cargada: ${lista.nombre}`);
+    }));
+    box.querySelectorAll("[data-del-list]").forEach((b) => (b.onclick = () => {
+      const lista = listas[Number(b.dataset.delList)];
+      if (!lista) return;
+      borrarListaJugadores(lista.nombre);
+      renderSavedLists();
+      showToast(`Lista borrada: ${lista.nombre}`);
+    }));
+  }
+  renderSavedLists();
 
   root.querySelector("#back").onclick = () => { state.screen = "menu"; render(); };
   root.querySelector("#help").onclick = () => openHelp();

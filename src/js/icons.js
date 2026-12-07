@@ -18,4 +18,5 @@ export const ICONS = {
   users: icono("group"),
   book: icono("tune"), // "Modos de juego"
   play: icono("play_arrow"),
+  history: icono("history"), // "Historial y récords"
 };

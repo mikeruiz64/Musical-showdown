@@ -1,5 +1,6 @@
 import { state } from "../state.js";
-import { SONG_DB, palabrasDe } from "../data/songs.js";
+import { cancionesActivas, palabrasDe } from "../data/songs.js";
+import { modoSinFiltroActivo } from "../edicion.js";
 import { el, normalizeForSearch, escapeHtml } from "../utils.js";
 import { render } from "../router.js";
 import { resolveAnswer, currentSinger } from "../gameLogic.js";
@@ -55,11 +56,11 @@ export function songHasWord(song, word) {
  * esa palabra (usuario, 07-10-2026: si la palabra es "despacito", buscar "la
  * bicicleta" no la encuentra).
  */
-export function searchSongs(q, word) {
+export function searchSongs(q, word, incluirSinFiltro = modoSinFiltroActivo()) {
   const c = state.config;
   q = normalizeForSearch(q);
   if (q.replace(/ /g, "").length < MIN_SEARCH_LETTERS) return [];
-  return onePerVersion(SONG_DB.filter(
+  return onePerVersion(cancionesActivas(incluirSinFiltro).filter(
     (s) => c.genres.includes(s.genre) && normalizeForSearch(s.title).includes(q) && songHasWord(s, word)
   ));
 }

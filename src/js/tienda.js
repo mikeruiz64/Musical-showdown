@@ -14,9 +14,12 @@ export const TIENDAS = {
     enlace: "https://apps.microsoft.com/detail/9PP0CFQWMWKT", // Store ID de Partner Center
     corto: "Microsoft Store",
   },
-  // Demo gratis: otro producto de la Store. Falta su Store ID (PENDIENTES.md);
-  // mientras tanto, los enlaces siguen yendo a GitHub.
-  "microsoft-demo": { nombre: "Microsoft Store", enlace: null, corto: "Microsoft Store" },
+  // Demo gratis: otro producto de la Store (Juego MSIX/PWA, Store ID reservado el 03-12-2026).
+  "microsoft-demo": {
+    nombre: "Microsoft Store",
+    enlace: "https://apps.microsoft.com/detail/9NBLLWHPWS4K",
+    corto: "Microsoft Store",
+  },
 };
 
 /** La tienda de esta copia ({ nombre, enlace, corto }) o null si viene de GitHub (o si su enlace todavía no se sabe). */

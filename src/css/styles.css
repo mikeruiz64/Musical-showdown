@@ -958,6 +958,45 @@ html .sheet:has(.genre-sheet) .sheet-close{border-radius:14px;background:var(--a
   cursor:pointer;transition:border-color .15s,background .15s,transform .15s;}
 .genre-item:hover{border-color:rgba(139,108,255,.5);}
 .genre-item.is-chosen{border-color:var(--a-violeta);background:linear-gradient(160deg,rgba(139,108,255,.28),rgba(255,95,162,.12));box-shadow:0 0 0 1px var(--a-violeta) inset;}
+.genre-item.is-locked{opacity:.62;border-style:dashed;}
+.genre-item.is-locked:hover{opacity:.88;border-color:rgba(255,95,162,.5);}
+.genre-lock{position:absolute;top:10px;right:10px;font-size:11px;padding:3px 8px;}
+.home-resume{display:flex;align-items:stretch;gap:8px;width:100%;}
+.home-resume-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 16px;border-radius:14px;background:var(--a-grad);color:#fff;box-shadow:0 8px 24px rgba(139,108,255,.28);border:none;}
+.home-resume-main{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;}
+.home-resume-sub{font-size:12px;opacity:.9;font-weight:500;}
+.home-resume-discard{width:46px;border-radius:14px;background:var(--a-surface);border:1px solid var(--a-line);color:var(--a-dim);font-size:16px;font-weight:700;display:grid;place-items:center;}
+.home-resume-discard:hover{color:var(--a-text);border-color:rgba(255,95,162,.5);}
+/* Bloque 2: listas rápidas de jugadores e Historial y récords */
+.saved-lists{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
+.saved-list-chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--a-surface);border:1px solid var(--a-line);overflow:hidden;}
+.saved-list-load{background:transparent;border:none;color:var(--a-text);padding:6px 10px 6px 12px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.saved-list-load small{color:var(--a-dim);font-weight:500;}
+.saved-list-load:hover{background:rgba(139,108,255,.18);}
+.saved-list-del{background:transparent;border:none;border-left:1px solid var(--a-line);color:var(--a-dim);padding:6px 9px;font-size:12px;cursor:pointer;}
+.saved-list-del:hover{color:var(--a-text);background:rgba(255,95,162,.2);}
+.saved-list-save{margin-left:auto;width:38px;height:38px;padding:0;border:none;border-radius:12px;background:var(--a-grad);color:#fff;box-shadow:0 4px 16px rgba(139,108,255,.45);cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .15s,filter .15s;}
+.saved-list-save[hidden]{display:none;}
+.saved-list-save:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.saved-list-save svg{width:20px;height:20px;}
+@media (min-width:900px){.saved-list-save{width:42px;height:42px;border-radius:13px;}.saved-list-save svg{width:22px;height:22px;}}
+.saved-list-form{display:flex;flex-direction:column;gap:12px;}
+.saved-list-form input{width:100%;padding:12px 14px;border-radius:12px;background:var(--a-surface);border:1px solid var(--a-line);color:var(--a-text);font-size:16px;}
+.historial-panel{display:flex;flex-direction:column;gap:14px;}
+.records-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.record-card{background:var(--a-surface);border:1px solid var(--a-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;}
+.record-label{font-size:12px;color:var(--a-dim);font-weight:600;}
+.record-val{font-size:18px;font-weight:800;color:var(--a-text);line-height:1.2;}
+.record-sub{font-size:12px;color:var(--a-dim);}
+.history-list{display:flex;flex-direction:column;gap:8px;}
+.history-item{background:var(--a-surface);border:1px solid var(--a-line);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:4px;}
+.history-main{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;}
+.history-pts{font-weight:800;background:var(--a-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.history-meta{margin:0;font-size:12px;color:var(--a-dim);}
+/* 🔥 Modo sin filtro (Bloque 3, solo Premium/personal) */
+.mi-fuego{color:#FF6B35;}
+.setting-lock{padding:7px 12px;border-radius:999px;background:rgba(255,107,53,.14);border:1px solid rgba(255,107,53,.45);color:#FFB396;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.setting-lock:hover{background:rgba(255,107,53,.24);color:#fff;}
 .genre-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--genre);box-shadow:0 0 10px var(--genre);margin-bottom:10px;}
 .genre-name{font-size:16px;font-weight:700;color:var(--a-text);margin:0 0 4px;}
 .genre-artists{font-size:12px;color:var(--a-dim);margin:0;line-height:1.35;}
@@ -973,15 +1012,15 @@ html .sheet:has(.genre-sheet) .sheet-close{border-radius:14px;background:var(--a
   .genre-item{padding:16px;min-height:120px;}
   .genre-done{max-width:420px;display:block;margin:0 auto;}
 }
-.genre-item[data-genre="rock"]{--genre:#FF8A3D;}
-.genre-item[data-genre="reggaeton"]{--genre:#2EC4B6;}
-.genre-item[data-genre="salsa"]{--genre:#FFD23F;}
-.genre-item[data-genre="balada"]{--genre:#B9A8FF;}
-.genre-item[data-genre="cumbia"]{--genre:#7BD389;}
-.genre-item[data-genre="bachata"]{--genre:#FF7EB6;}
-.genre-item[data-genre="merengue"]{--genre:#4FC3F7;}
-.genre-item[data-genre="regional"]{--genre:#E6B35A;}
-.genre-item[data-genre="urbano"]{--genre:#C0C7D6;}
+.genre-item[data-genre="rock"],.genre-item[data-locked-genre="rock"]{--genre:#FF8A3D;}
+.genre-item[data-genre="reggaeton"],.genre-item[data-locked-genre="reggaeton"]{--genre:#2EC4B6;}
+.genre-item[data-genre="salsa"],.genre-item[data-locked-genre="salsa"]{--genre:#FFD23F;}
+.genre-item[data-genre="balada"],.genre-item[data-locked-genre="balada"]{--genre:#B9A8FF;}
+.genre-item[data-genre="cumbia"],.genre-item[data-locked-genre="cumbia"]{--genre:#7BD389;}
+.genre-item[data-genre="bachata"],.genre-item[data-locked-genre="bachata"]{--genre:#FF7EB6;}
+.genre-item[data-genre="merengue"],.genre-item[data-locked-genre="merengue"]{--genre:#4FC3F7;}
+.genre-item[data-genre="regional"],.genre-item[data-locked-genre="regional"]{--genre:#E6B35A;}
+.genre-item[data-genre="urbano"],.genre-item[data-locked-genre="urbano"]{--genre:#C0C7D6;}
 /* Filas de opciones con una franja de color a la izquierda */
 .opt-row{border-left:4px solid var(--pink);background:rgba(255,255,255,.04);}
 .opt-row:nth-child(5n+2){border-left-color:var(--teal);}

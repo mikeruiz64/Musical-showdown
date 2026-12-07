@@ -179,15 +179,21 @@ public class ComprasPlugin extends Plugin implements PurchasesUpdatedListener {
             resultado -> { /* si falla, se reintenta en la próxima consulta */ });
     }
 
-    /** { activos: ["premium", …] } con las compras pagadas. */
+    /** { activos: ["premium", …], pendientes: […] } con las compras pagadas y pendientes (ej. efectivo). */
     private JSObject activos(List<Purchase> compras) {
         JSArray lista = new JSArray();
+        JSArray pendientes = new JSArray();
         for (Purchase compra : compras) {
-            if (compra.getPurchaseState() != Purchase.PurchaseState.PURCHASED) continue;
-            for (String producto : compra.getProducts()) lista.put(producto);
+            int estado = compra.getPurchaseState();
+            if (estado == Purchase.PurchaseState.PURCHASED) {
+                for (String producto : compra.getProducts()) lista.put(producto);
+            } else if (estado == Purchase.PurchaseState.PENDING) {
+                for (String producto : compra.getProducts()) pendientes.put(producto);
+            }
         }
         JSObject respuesta = new JSObject();
         respuesta.put("activos", lista);
+        respuesta.put("pendientes", pendientes);
         return respuesta;
     }
 }

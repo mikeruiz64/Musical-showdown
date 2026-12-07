@@ -1,5 +1,7 @@
 import { state } from "./state.js";
 import { onScreen } from "./sound.js";
+import { mantenerPantallaEncendida } from "./plataforma.js";
+import { PANTALLAS_EN_CURSO, guardarPartida, borrarPartidaGuardada } from "./partidaGuardada.js";
 import { screenMenu } from "./screens/menu.js";
 import { screenConfig } from "./screens/config/index.js";
 import { screenTeamOrg } from "./screens/teamOrg.js";
@@ -44,5 +46,10 @@ export function render() {
   if (misma) nodo.classList.add("sin-entrada");
   app.appendChild(nodo);
   if (misma) window.scrollTo(0, scroll);
+  // Mantiene la pantalla encendida en partida o control, y guarda el progreso por si se cierra la app (p. ej. al abrir YouTube).
+  const enPartida = PANTALLAS_EN_CURSO.includes(state.screen);
+  mantenerPantallaEncendida(enPartida || state.screen === "control");
+  if (enPartida) guardarPartida(state);
+  else if (state.screen === "results") borrarPartidaGuardada();
   onScreen(state.screen);
 }

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GENRES, GENRES_DEMO, availableGenres, genreArtists } from "../src/js/data/songs.js";
+import { _reiniciarPremium } from "../src/js/compras.js";
 import { fixGenresForMode, hasAllGenres, allowsManyGenres } from "../src/js/screens/config/genres.js";
 import { state, resetState } from "../src/js/state.js";
 
@@ -41,8 +42,13 @@ test("Sin géneros o con uno que no existe vuelve a 'Todos'", () => {
   assert.deepEqual(fixGenresForMode(["tango"], "clasico"), availableGenres());
 });
 
-test("La demo solo trae pop, rock y reggaetón; las demás ediciones, los 10", () => {
+test("Demo y completa gratis traen 3 géneros; completa con Premium y personal, los 10 (usuario, 03-12-2026)", () => {
+  _reiniciarPremium(false);
   assert.deepEqual(availableGenres("demo"), GENRES_DEMO);
-  assert.deepEqual(availableGenres("completa"), GENRES);
+  assert.deepEqual(availableGenres("completa"), GENRES_DEMO);
   assert.deepEqual(availableGenres("personal"), GENRES);
+  _reiniciarPremium(true);
+  assert.deepEqual(availableGenres("completa"), GENRES);
+  assert.deepEqual(availableGenres("demo"), GENRES_DEMO, "en la demo siempre 3 géneros");
+  _reiniciarPremium(false);
 });

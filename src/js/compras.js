@@ -14,21 +14,39 @@ import { nativo } from "./plataforma.js";
 
 export const PRODUCTO_PREMIUM = "premium";
 /** Lo que desbloquea Premium. */
-export const INCLUYE_PREMIUM = ["alternativo2", "voz", "sinAnuncios", "relevos"];
+export const INCLUYE_PREMIUM = ["alternativo2", "voz", "sinAnuncios", "relevos", "generos", "sinFiltro"];
 const GUARDADO = "ms-premium";
+const GUARDADO_TS = "ms-premium-ts";
+/** Ventana de gracia sin internet tras la última confirmación con Google Play (14 días). */
+export const GRACIA_OFFLINE_MS = 14 * 24 * 60 * 60 * 1000;
 
 let premium = null; // null = todavía no se leyó lo guardado
+let pendiente = false; // pago en espera de acreditación (ej. efectivo / OXXO / Efecty)
 const avisar = new Set();
 
-function leerGuardado() {
-  try { return globalThis.localStorage?.getItem(GUARDADO) === "1"; } catch { return false; }
+function leerGuardado(ahora = Date.now()) {
+  try {
+    if (globalThis.localStorage?.getItem(GUARDADO) !== "1") return false;
+    const ts = Number(globalThis.localStorage?.getItem(GUARDADO_TS) || 0);
+    if (ts > 0 && ahora - ts > GRACIA_OFFLINE_MS) return false;
+    return true;
+  } catch { return false; }
 }
 
-function fijarPremium(activo) {
+function fijarPremium(activo, ahora = Date.now()) {
   const cambio = activo !== esPremium();
   premium = activo;
-  try { globalThis.localStorage?.setItem(GUARDADO, activo ? "1" : "0"); } catch { /* sin almacenamiento */ }
+  try {
+    globalThis.localStorage?.setItem(GUARDADO, activo ? "1" : "0");
+    if (activo) globalThis.localStorage?.setItem(GUARDADO_TS, String(ahora));
+    else globalThis.localStorage?.removeItem(GUARDADO_TS);
+  } catch { /* sin almacenamiento */ }
   if (cambio) avisar.forEach((fn) => fn(activo));
+}
+
+/** ¿Hay un pago de Premium pendiente de confirmación en Google Play? */
+export function hayPagoPendiente() {
+  return pendiente;
 }
 
 /** ¿Tiene Premium activo? */
@@ -57,9 +75,10 @@ export async function revisarCompras() {
   if (!comprasDisponibles()) return esPremium();
   try {
     const r = await nativo("Compras", "consultar");
+    pendiente = (r.pendientes || []).includes(PRODUCTO_PREMIUM);
     fijarPremium((r.activos || []).includes(PRODUCTO_PREMIUM));
   } catch {
-    // sin conexión con Google Play: se queda con lo último que se supo
+    // sin conexión con Google Play: se queda con lo último que se supo (dentro de la gracia offline)
   }
   return esPremium();
 }
@@ -84,10 +103,13 @@ export function ordenarPlanes(planes) {
   return [...porPeriodo.values()].sort((a, b) => meses(a.periodo) - meses(b.periodo));
 }
 
-/** Abre el pago de Google Play. Resuelve con true si quedó Premium; rechaza con "cancelada", "error"… */
+/** Abre el pago de Google Play. Resuelve con true si quedó Premium; rechaza con "cancelada", "pendiente", "error"… */
 export async function comprarPremium(plan) {
   const r = await nativo("Compras", "comprar", { producto: plan.producto || PRODUCTO_PREMIUM, token: plan.token });
-  fijarPremium((r.activos || []).includes(PRODUCTO_PREMIUM));
+  const activo = (r.activos || []).includes(PRODUCTO_PREMIUM);
+  pendiente = !activo && (r.pendientes || []).includes(PRODUCTO_PREMIUM);
+  fijarPremium(activo);
+  if (pendiente) throw new Error("pendiente");
   return esPremium();
 }
 
@@ -111,4 +133,5 @@ export const ADMINISTRAR_SUSCRIPCION = "https://play.google.com/store/account/su
 /** Solo para pruebas: olvida lo guardado. */
 export function _reiniciarPremium(activo = null) {
   premium = activo;
+  pendiente = false;
 }

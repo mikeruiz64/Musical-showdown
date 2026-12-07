@@ -14,8 +14,10 @@
  * tienen su tanda quedan como ejemplo.
  */
 import { EDICION } from "../version.js";
+import { todosLosGeneros } from "../edicion.js";
 
 const c = (title, artist, genre, clave, palabras = [], famous = true) => ({ title, artist, genre, famous, clave, palabras });
+const cSinFiltro = (title, artist, genre, clave, palabras = [], famous = true) => ({ title, artist, genre, famous, clave, palabras, sinFiltro: true });
 
 export const SONG_DB = [
   // ---------- Reggaetón (tanda 1, revisada por el usuario el 12-10-2026) ----------
@@ -219,6 +221,7 @@ export const SONG_DB = [
   c("Mi Credo", "K-Paz de la Sierra", "regional", "credo"),
   c("El Sinaloense", "Banda El Recodo", "regional", "sinaloense", ["sinaloa"]),
   c("La Chona", "Los Tucanes de Tijuana", "regional", "chona", ["mueve"]),
+  c("Adiós Amor", "Christian Nodal", "regional", "adiós", ["amor", "voy", "corazón"]),
 
   // ---------- Trap y urbano (tanda 10) ----------
   c("Mañana Será Bonito", "Karol G", "urbano", "mañana", ["bonito", "nadie", "brillo"]),
@@ -238,7 +241,27 @@ export const SONG_DB = [
   c("Vaina Loca", "Ozuna y Manuel Turizo", "urbano", "vaina"),
   c("Mi Cama", "Karol G", "urbano", "cama", ["suena"]),
   c("Una Lady Como Tú", "Manuel Turizo", "urbano", "lady", ["quiero"]),
-  c("La Bachata", "Manuel Turizo", "urbano", "bachata", ["pido"]),];
+  c("La Bachata", "Manuel Turizo", "urbano", "bachata", ["pido"]),
+  c("Cuando Te Besé", "Becky G y Paulo Londra", "urbano", "besé", ["ojos", "boca", "noche"]),
+
+  // ---------- 🔥 Modo sin filtro (+18, solo Premium / personal; aprobadas el 07-12-2026) ----------
+  cSinFiltro("TQG", "Karol G y Shakira", "urbano", "grande", ["volver", "mejor", "frío"]),
+  cSinFiltro("Provenza", "Karol G", "reggaeton", "provenza", ["noche", "mar", "sol"]),
+  cSinFiltro("Bichota", "Karol G", "reggaeton", "bichota", ["puesta", "noche"]),
+  cSinFiltro("Despechá", "Rosalía", "pop", "despechá", ["loca", "noche", "fiesta"]),
+  cSinFiltro("Todo de Ti", "Rauw Alejandro", "pop", "viento", ["contigo", "cielo", "bailar"]),
+  cSinFiltro("Yonaguni", "Bad Bunny", "reggaeton", "yonaguni", ["noche", "nombre", "dime"]),
+  cSinFiltro("Mónaco", "Bad Bunny", "urbano", "mónaco", ["primero", "fórmula"]),
+  cSinFiltro("Callaíta", "Bad Bunny", "reggaeton", "callaíta", ["playa", "sol", "noche"]),
+  cSinFiltro("Te Boté", "Nio García, Casper Mágico y Darell", "urbano", "boté", ["vida", "solté"]),
+  cSinFiltro("Feliz Cumpleaños Ferxxo", "Feid", "urbano", "ferxxo", ["noche", "fiesta"]),
+  cSinFiltro("Los Infieles", "Aventura", "bachata", "infieles", ["amor", "noche"]),
+];
+
+/** Canciones disponibles según si 🔥 "Modo sin filtro" está activo (false = solo las 200 base limpias). */
+export function cancionesActivas(incluirSinFiltro = false) {
+  return incluirSinFiltro ? SONG_DB : SONG_DB.filter((s) => !s.sinFiltro);
+}
 
 /** Todas las palabras que se pueden pedir de una canción: la clave y las demás. */
 export function palabrasDe(cancion) {
@@ -266,12 +289,12 @@ export function genreName(id) {
   return GENRE_NAMES[id] || id;
 }
 
-/** Géneros de la demo gratis (usuario, 25-10-2026); la propia y la oficial traen los 10. */
+/** Géneros base gratis (demo y app oficial sin Premium); los 7 extra son de Premium (usuario, 03-12-2026). */
 export const GENRES_DEMO = ["pop", "rock", "reggaeton"];
 
-/** Géneros que tienen al menos una canción (los que marca "Todos"); la demo solo trae GENRES_DEMO. */
+/** Géneros disponibles según la edición y si tiene Premium (los que marca "Todos"). */
 export function availableGenres(edicion = EDICION) {
-  const permitidos = edicion === "demo" ? GENRES_DEMO : GENRES;
+  const permitidos = todosLosGeneros(edicion) ? GENRES : GENRES_DEMO;
   return permitidos.filter((g) => SONG_DB.some((s) => s.genre === g));
 }
 
@@ -280,8 +303,8 @@ export function artistaPrincipal(artista) {
   return artista.split(/\s+ft\.\s+/i)[0].trim();
 }
 
-/** Artistas de ejemplo de un género, sin repetir y sin invitados (para la hoja "Más"). */
+/** Artistas de ejemplo de un género, sin repetir y sin invitados (para la hoja "Más", solo catálogo base). */
 export function genreArtists(id, max = 4) {
-  const artists = [...new Set(SONG_DB.filter((s) => s.genre === id).map((s) => artistaPrincipal(s.artist)))];
+  const artists = [...new Set(SONG_DB.filter((s) => s.genre === id && !s.sinFiltro).map((s) => artistaPrincipal(s.artist)))];
   return artists.slice(0, max);
 }

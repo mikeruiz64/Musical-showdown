@@ -2,17 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { state, resetState } from "../src/js/state.js";
-import { SONG_DB, palabrasDe } from "../src/js/data/songs.js";
+import { cancionesActivas, palabrasDe } from "../src/js/data/songs.js";
 import { pickWeightedWord, PARTE_CLAVE } from "../src/js/gameLogic.js";
 
 // Pruebas de la elección de palabra y de enfrentamiento (gameLogic.js).
 // Usan la base de ejemplo real (SONG_DB) y reinician el estado global en
 // cada prueba, porque gameLogic lee y escribe `state` directamente.
 
-/** Palabras que se pueden pedir con los géneros elegidos. */
+/** Palabras que se pueden pedir con los géneros elegidos (catálogo base activo por defecto). */
 function palabrasPosibles() {
   const palabras = new Set();
-  SONG_DB.filter((s) => state.config.genres.includes(s.genre)).forEach((s) => palabrasDe(s).forEach((w) => palabras.add(w)));
+  cancionesActivas(false).filter((s) => state.config.genres.includes(s.genre)).forEach((s) => palabrasDe(s).forEach((w) => palabras.add(w)));
   return palabras;
 }
 
@@ -37,8 +37,8 @@ test("pickWeightedWord solo elige palabras de canciones de los géneros elegidos
 test("mitad y mitad: con azar bajo sale una palabra clave, con azar alto una compartida", () => {
   resetState();
   state.config.genres = ["reggaeton"];
-  const claves = new Set(SONG_DB.filter((s) => s.genre === "reggaeton").map((s) => s.clave));
-  const compartidas = new Set(SONG_DB.filter((s) => s.genre === "reggaeton").flatMap((s) => s.palabras));
+  const claves = new Set(cancionesActivas(false).filter((s) => s.genre === "reggaeton").map((s) => s.clave));
+  const compartidas = new Set(cancionesActivas(false).filter((s) => s.genre === "reggaeton").flatMap((s) => s.palabras));
   for (let i = 0; i < 200; i++) {
     assert.ok(claves.has(pickWeightedWord(() => PARTE_CLAVE - 0.01)), "palabra clave");
     assert.ok(compartidas.has(pickWeightedWord(() => PARTE_CLAVE + 0.01)), "palabra compartida");

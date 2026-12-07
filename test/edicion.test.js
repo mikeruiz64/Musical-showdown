@@ -40,9 +40,9 @@ test("desarrollo (src/ sin compilar): todo abierto y sin lugar para anuncios", (
   assert.equal(espacioAnuncio("inicio"), "");
 });
 
-test("la demo de la tienda, sin su Store ID todavía, sigue enlazando a GitHub", () => {
-  assert.equal(tiendaActual("microsoft-demo"), null);
-  assert.ok(tiendaActual("microsoft"));
+test("la demo y la completa de la Microsoft Store tienen cada una su propio Store ID", () => {
+  assert.equal(tiendaActual("microsoft-demo")?.enlace, "https://apps.microsoft.com/detail/9NBLLWHPWS4K");
+  assert.equal(tiendaActual("microsoft")?.enlace, "https://apps.microsoft.com/detail/9PP0CFQWMWKT");
 });
 
 test("personal (copia del dueño): todo desbloqueado y sin anuncios", () => {

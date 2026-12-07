@@ -5,7 +5,10 @@
  *   dos artistas de ejemplo). En Clásico y Alternativo 1 se elige un solo género;
  *   en Alternativo 2, uno o varios.
  */
-import { availableGenres, genreName, genreArtists } from "../../data/songs.js";
+import { GENRES, availableGenres, genreName, genreArtists } from "../../data/songs.js";
+import { esDemo } from "../../edicion.js";
+import { abrirVersionCompleta } from "../modesManual.js";
+import { abrirPremium } from "../premium.js";
 import { escapeHtml } from "../../utils.js";
 import { openSheet } from "../sheet.js";
 
@@ -54,12 +57,22 @@ function openGenresSheet(c, onChange) {
   // En Alternativo 2 se parte de lo elegido; si estaba "Todos", de cero.
   let picked = hasAllGenres(c.genres) ? [] : [...c.genres];
 
+  const disponibles = availableGenres();
+  // En demo y en versión completa sin Premium mostramos los 7 géneros extra con candado
+  const bloqueados = GENRES.filter((g) => !disponibles.includes(g));
+  const etiquetaCandado = esDemo() ? "🔒 Completa" : "🔒 Premium";
   const body = document.createElement("div");
   // Mosaico «Escenario nocturno» (usuario, 29-10-2026): cuadro de vidrio con puntito de color, nombre y dos artistas
   body.className = "genre-sheet";
-  body.innerHTML = `<div class="genre-grid">${availableGenres().map((g) => `
+  body.innerHTML = `<div class="genre-grid">${disponibles.map((g) => `
     <article class="genre-item is-selectable" data-genre="${g}">
       <span class="home-tag genre-check" aria-label="Elegido" hidden>✓</span>
+      <i class="genre-dot"></i>
+      <h3 class="genre-name">${genreName(g)}</h3>
+      <p class="genre-artists">${genreArtists(g, 2).map(escapeHtml).join(" · ")}</p>
+    </article>`).join("")}${bloqueados.map((g) => `
+    <article class="genre-item is-locked" data-locked-genre="${g}">
+      <span class="home-tag home-tag-locked genre-lock">${etiquetaCandado}</span>
       <i class="genre-dot"></i>
       <h3 class="genre-name">${genreName(g)}</h3>
       <p class="genre-artists">${genreArtists(g, 2).map(escapeHtml).join(" · ")}</p>
@@ -92,6 +105,10 @@ function openGenresSheet(c, onChange) {
     if (!many) { picked = [g]; accept(); return; }
     picked = picked.includes(g) ? picked.filter((x) => x !== g) : [...picked, g];
     paint();
+  }));
+  body.querySelectorAll("[data-locked-genre]").forEach((item) => (item.onclick = () => {
+    if (esDemo()) abrirVersionCompleta(genreName(item.dataset.lockedGenre));
+    else abrirPremium();
   }));
   if (done) done.onclick = accept;
   paint();

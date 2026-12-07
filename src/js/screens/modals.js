@@ -2,6 +2,7 @@ import { state, resetState } from "../state.js";
 import { efecto } from "../sound.js";
 import { render } from "../router.js";
 import { startTimer } from "../gameLogic.js";
+import { borrarPartidaGuardada } from "../partidaGuardada.js";
 import { el } from "../utils.js";
 import { openSheet } from "./sheet.js";
 import { buildModesManual, animateStory } from "./modesManual.js";
@@ -76,6 +77,7 @@ export function openPause() {
     overlay.querySelector("#yes").onclick = () => {
       overlay.remove();
       clearInterval(state.round.timerId);
+      borrarPartidaGuardada();
       // Vuelve a "Configurar partida" conservando todo lo elegido: jugadores,
       // tipo de batalla, modo, géneros, puntaje y tiempo (usuario, 08-10-2026).
       const config = state.config;

@@ -1,5 +1,6 @@
 import { state } from "./state.js";
-import { SONG_DB } from "./data/songs.js";
+import { cancionesActivas } from "./data/songs.js";
+import { modoSinFiltroActivo } from "./edicion.js";
 import { weightedPick } from "./utils.js";
 import { groupName, pickRepresentative } from "./groups.js";
 import { effectiveRoundTime, effectiveMultipliers, attemptsPerRound, scoringRules } from "./screens/config/modes.js";
@@ -11,6 +12,7 @@ import {
 } from "./pairing.js";
 import { render } from "./router.js";
 import { playTick, efecto, nuevaRonda, cuenta, finTiempo } from "./sound.js";
+import { vibrar } from "./haptica.js";
 import { loadSettings, cuentaValida } from "./settings.js";
 
 /** Parte de las rondas en que sale una palabra clave (el resto, una compartida; usuario, 12-10-2026). */
@@ -24,11 +26,11 @@ export const PARTE_CLAVE = 0.5;
  * ("bailando", "cabeza"). Las canciones famosas pesan más.
  * `azar` sirve para las pruebas.
  */
-export function pickWeightedWord(azar = Math.random) {
+export function pickWeightedWord(azar = Math.random, incluirSinFiltro = modoSinFiltroActivo()) {
   const c = state.config;
   // Las canciones no se bloquean: una ya cantada se puede volver a cantar
   // (decisión del usuario, 01-10-2026).
-  const available = SONG_DB.filter((s) => c.genres.includes(s.genre));
+  const available = cancionesActivas(incluirSinFiltro).filter((s) => c.genres.includes(s.genre));
   if (available.length === 0) return null;
   const sumar = (tabla, palabra, peso) => { tabla[palabra] = (tabla[palabra] || 0) + peso; };
   const claves = {}, compartidas = {};
@@ -37,9 +39,16 @@ export function pickWeightedWord(azar = Math.random) {
     sumar(claves, s.clave, peso);
     (s.palabras || []).forEach((w) => sumar(compartidas, w, peso));
   });
-  const tabla = azar() < PARTE_CLAVE || Object.keys(compartidas).length === 0 ? claves : compartidas;
-  const words = Object.keys(tabla);
-  return weightedPick(words, words.map((w) => tabla[w]));
+  // Evita repetir palabras recientes en la misma partida (hasta las últimas 8 rondas),
+  // manteniendo el reparto clave/compartida y los pesos sin bloquear canciones.
+  const tablaBase = azar() < PARTE_CLAVE || Object.keys(compartidas).length === 0 ? claves : compartidas;
+  const todas = Object.keys(tablaBase);
+  const recientes = new Set((state.usedWords || []).slice(-Math.min(8, Math.max(0, todas.length - 1))));
+  const filtradas = todas.filter((w) => !recientes.has(w));
+  const words = filtradas.length ? filtradas : todas;
+  const elegida = weightedPick(words, words.map((w) => tablaBase[w]));
+  if (elegida) state.usedWords = [...(state.usedWords || []), elegida].slice(-8);
+  return elegida;
 }
 
 /**
@@ -70,6 +79,8 @@ export function resetMatchTracking() {
   state.contrib = {};
   state.answerTimes = {};
   state.relays = {};
+  state.usedWords = [];
+  state.historySaved = false;
 }
 
 /** Quién responde ahora por el lado `side`: el compañero llamado con el comodín, el representante o el participante. */
@@ -281,7 +292,9 @@ export function startTimer() {
       timeOut();
       return;
     }
-    playTick(state.round.timeLeft <= 5);
+    const urgente = state.round.timeLeft <= 5;
+    playTick(urgente);
+    if (urgente) vibrar("urgente");
     updateClockOnly();
   }, 1000);
 }
@@ -321,6 +334,7 @@ function applyScoreChanges(changes) {
 
 function timeOut() {
   finTiempo();
+  vibrar("finTiempo");
   state.round.lastResult = { type: "timeout", changes: applyRoundScores(null) };
   state.screen = "round-result";
   render();
@@ -338,6 +352,7 @@ export function resolveAnswer(correct) {
   const side = r.selected;
   const who = side === "A" ? r.participantA : r.participantB;
   efecto(correct ? "acertar" : "fallar");
+  vibrar(correct ? "acertar" : "fallar");
 
   if (correct) {
     clearInterval(r.timerId);

@@ -62,7 +62,7 @@ export function duplicateNameIndexes(names) {
  * nombres escritos. El tipo de batalla se elige
  * en el inicio y aquí nunca se cambia solo (opción A del usuario, 01-10-2026).
  */
-export function initPlayersSection(root, c) {
+export function initPlayersSection(root, c, { onChange } = {}) {
   // Cantidad de nombres escritos, junto a "Jugadores". Si en Grupal faltan
   // jugadores, se avisa al confirmar (index.js), no en la pantalla.
   function refreshPlayerCount() {
@@ -111,6 +111,7 @@ export function initPlayersSection(root, c) {
         c.players[i] = e.target.value;
         refreshPlayerCount();
         refreshDuplicates();
+        onChange?.();
       };
       const removeBtn = row.querySelector("[data-remove]");
       if (removeBtn) {
@@ -118,6 +119,7 @@ export function initPlayersSection(root, c) {
           c.players.splice(i, 1);
           renderPlayers();
           refreshPlayerCount();
+          onChange?.();
         };
       }
       list.appendChild(row);

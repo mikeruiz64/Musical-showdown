@@ -18,6 +18,7 @@ import { empezarEscucha } from "../voz.js";
 import { escuchaCanto, ajustaRelevos } from "../edicion.js";
 import { abrirPremium } from "./premium.js";
 import { deshacerToque } from "./verify.js";
+import { vibrar } from "../haptica.js";
 
 /**
  * Anillo del reloj (usuario, 29-10-2026): se vacía según --f (lo que queda, de 1 a 0) y un punto de luz marca
@@ -200,6 +201,7 @@ export function pedirTurno(side) {
 }
 
 function openVerification(side) {
+  vibrar("pulsar");
   // Para "← Volver" en "¡Ana canta!" (si se tocó sin querer): cómo estaba antes del toque
   state.round.antesDelToque = { attempted: { ...state.round.attempted }, answeredAt: { ...state.round.answeredAt } };
   state.round.paused = true;

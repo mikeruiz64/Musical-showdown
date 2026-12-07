@@ -10,6 +10,7 @@ import { escucharVoz } from "../microfono.js";
 import { SEGUNDOS_ESCUCHA } from "../voz.js";
 import { botonAyuda, conectarAyudas, abrirAyuda } from "./ayudaBotones.js";
 import { estadoPantalla, enviarAccion, enviarPartida, controlConectado, desconectarControl, conectarComoControl, ultimaPC } from "../vinculo.js";
+import { vibrar } from "../haptica.js";
 
 /**
  * El celular como control de la pantalla grande (partida en dos dispositivos,
@@ -123,9 +124,14 @@ export function screenControl() {
     </div>`}
   </div>`);
 
-  root.querySelectorAll("[data-tocar]").forEach((b) => (b.onclick = () => enviarAccion("tocar", { lado: b.dataset.tocar })));
+  root.querySelectorAll("[data-tocar]").forEach((b) => (b.onclick = () => {
+    vibrar("pulsar");
+    enviarAccion("tocar", { lado: b.dataset.tocar });
+  }));
   root.querySelectorAll("[data-accion]").forEach((b) => (b.onclick = () => {
     const accion = b.dataset.accion;
+    if (accion === "correcta") vibrar("acertar");
+    else if (accion === "incorrecta") vibrar("fallar");
     if (accion !== "finalizar") { enviarAccion(accion); return; }
     showConfirm({ title: "¿Desean finalizar esta ronda?", noText: "No, seguir", yesText: "Sí, finalizar", onYes: () => enviarAccion("finalizar") });
   }));

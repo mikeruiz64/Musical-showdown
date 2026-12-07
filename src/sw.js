@@ -4,7 +4,7 @@
 // Los scripts de build/ reemplazan este nombre por uno único en cada
 // compilación (versión + fecha y hora), así cada build usa una caché nueva y
 // "activate" borra las anteriores. En la web servida desde src/ queda este.
-const CACHE_NAME = "musical-showdown-v34";
+const CACHE_NAME = "musical-showdown-v36";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,6 +29,9 @@ const ASSETS = [
   "./js/utils.js",
   "./js/version.js",
   "./js/settings.js",
+  "./js/haptica.js",
+  "./js/historial.js",
+  "./js/partidaGuardada.js",
   "./js/plataforma.js",
   "./js/avisos.js",
   "./js/notificaciones.js",
@@ -39,6 +42,7 @@ const ASSETS = [
   "./js/tapFeedback.js",
   "./js/data/songs.js",
   "./js/screens/menu.js",
+  "./js/screens/historialModal.js",
   "./js/screens/sheet.js",
   "./js/screens/modesManual.js",
   "./js/screens/ayudaBotones.js",
@@ -106,11 +110,16 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new self.URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))

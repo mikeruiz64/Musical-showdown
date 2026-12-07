@@ -95,3 +95,37 @@ export function alCambiarPrimerPlano(fn) {
     });
   }
 }
+
+/**
+ * Mantiene la pantalla encendida en la web / escritorio mientras haya una
+ * partida o control activo (Screen Wake Lock API). En Android además se usa
+ * FLAG_KEEP_SCREEN_ON en MainActivity.java.
+ */
+let wakeLock = null;
+let wakeDeseado = false;
+let wakeEscucha = false;
+
+async function pedirWakeLock() {
+  if (!wakeDeseado || typeof navigator === "undefined" || !navigator.wakeLock?.request) return;
+  if (wakeLock && !wakeLock.released) return;
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener?.("release", () => { wakeLock = null; });
+  } catch {
+    // Sin permiso, batería baja o navegador sin soporte: se ignora en silencio.
+  }
+}
+
+export function mantenerPantallaEncendida(activa) {
+  wakeDeseado = Boolean(activa);
+  if (!wakeEscucha && typeof document !== "undefined") {
+    wakeEscucha = true;
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && wakeDeseado) pedirWakeLock(); });
+  }
+  if (wakeDeseado) {
+    pedirWakeLock();
+  } else if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+}

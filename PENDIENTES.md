@@ -25,19 +25,47 @@
 > Hasta que la demo esté lista, lo demás espera salvo que el usuario pida otra
 > cosa.
 
+### 📋 Mapa maestro de bloques en orden (actualizado 03-12-2026)
+
+> Guía rápida para ir **en orden**, sin perder nada de lo anterior hecho ni de lo
+> que falta. Cada bloque apunta a su sección detallada más abajo (nada se borra).
+
+- **Bloque 0 — Validación de lo ya hecho (`✅ Confirmado`, 03-12-2026)**
+  - ✅ Confirmado por el usuario («bloque 0, bien»): pantallas del rediseño «Escenario nocturno» y mejoras del 03-12-2026 (auto-guardado «Continuar partida», palabras sin repetir últimas 8, Wake Lock, latido en vínculo PC↔celular, SW v35, pagos pendientes/gracia offline y 7 géneros extra exclusivos de Premium).
+  - *(Quedan solo pruebas en otros equipos cuando el usuario pueda: `.exe` en otra PC, `.AppImage` en Linux y cantar de verdad los 3 s para `UMBRAL_VOZ`.)*
+- **Bloque 1 — App 1: Demo en Microsoft Store (`⏸️ En espera de soporte de Microsoft`, 06-12-2026)**
+  - ✅ Catálogo cuadrado a **200 canciones exactas**, 7 capturas 1920 × 1080 («Escenario nocturno») listas y paquete `.appx` v1.33.1.0 x64 **pasó la validación técnica de Microsoft Store sin errores**.
+  - ⏸️ **Rechazada por política 10.1.21 (06-12-2026):** Microsoft exige publicarla como producto tipo **Juego**, no como Aplicación. Bloqueo de permisos de Microsoft Entra en cuenta individual en Partner Center; ya se escribió a soporte de Microsoft (`reportapp` y `ReportGames`) y se espera respuesta. La versión completa (`9PP0CFQWMWKT`, Fase 2) también deberá ser Juego.
+  - ⏳ **Al recibir respuesta de soporte (NO tocar identidad ni compilar paquetes antes):** crear el producto tipo **Juego** → Partner Center dará identidad nueva (`Identity Name`, `Publisher`, `PublisherDisplayName`, `Store ID`, PFN) → actualizar `platforms/desktop/tienda-microsoft-demo.json` (subiendo versión a `1.33.2.0` o superior) y `src/js/tienda.js` manteniendo `x64`, Desktop y `runFullTrust` → recompilar `npm run build:store-demo` → subir y enviar a certificación. *(La identidad actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` / PFN `MusicalShowdown.16080089EAC08_xqwhhnd6b7nsp` quedará obsoleta; no requiere ningún cambio de código del juego.)*
+- **Bloque 2 — Fiabilidad en fiesta y mejoras de calidad (`✅ Confirmado`, 06-12-2026)**
+  - ✅ Confirmado por el usuario (03-12-2026): auto-guardado de partida («Continuar partida»), no repetir últimas 8 palabras, pantalla encendida (`Keep Screen On` / Wake Lock), latido y reconexión en vínculo LAN, Service Worker blindado.
+  - ✅ Confirmado por el usuario (06-12-2026, «listo, me gusta»): calibrado dinámico de ruido ambiente en `microfono.js`, respuesta háptica/vibración en celular (`haptica.js`, permiso `VIBRATE`, ajuste «Vibración: Sí / No»), **Historial y récords locales** (`historial.js`, `historialModal.js`, ícono `history` en inicio) y **Listas rápidas de jugadores** (botón solo ícono de guardar en degradado a la derecha de «Jugadores», hasta 6 listas, en celular y PC).
+  - *(Pendiente opcional para cuando se retome el catálogo: enriquecer las 36 canciones que solo tienen palabra clave.)*
+- **Bloque 3 — Modelo de Premium, pagos y parte legal (`✅ Confirmado`, 07-12-2026)**
+  - ✅ Decisiones cerradas: suscripción **1,99 USD/mes · 14,99 USD/año + 7 días gratis**; Premium incluye **7 géneros extra**, **🔥 Modo sin filtro (+18)**, **Alternativo 2**, **escuchar el canto**, **devolver relevos (`±`)** y **sin anuncios**; estrategia de GitHub al salir en tiendas cerrada.
+  - ✅ Base técnica y legal confirmada («si, esta bien», 07-12-2026): `ComprasPlugin.java` + `compras.js` + `premium.js` (pagos `PENDING` + 14 días de gracia), 7 géneros extra bloqueados, **🔥 Modo sin filtro** (11 éxitos aprobados en `songs.js` con `sinFiltro: true`, interruptor con ícono de fuego en Ajustes, apagado por defecto, confirmación +18, `🔒 Premium` en versión gratis, oculto en demo).
+  - ✅ Clave de firma de Android respaldada y protegida con contraseña; titular legal **Michael Steven Ruiz Diaz · Colombia** en `docs/privacidad/` y `docs/privacy/`; textos de tiendas alineados a 13+ («amigos y en reuniones»).
+  - *(Pendiente opcional antes de producción abierta: revisión legal humana y revisión humana de la traducción al inglés.)*
+- **Bloque 4 — App 3: Google Play + Microsoft Store completa (`🔄 En curso — ACTIVO`)**
+  - ✅ **Preparación técnica y visual lista (07-12-2026):** 6 capturas de celular (1080 × 2400) + imagen destacada `destacada-1024x500.png` regeneradas en `tiendas/imagenes/` con «Escenario nocturno», logo nuevo y `v1.34`; paquete oficial firmado `dist/MusicalShowdown-v1.34.aab` (`versionCode` 35, `versionName` 1.34, SHA-256 `e0e0a02f...ef5d730`) generado y verificado; política actualizada subida a `origin main` (GitHub Pages).
+  - ⏳ **Google Play Console (en curso):** crear app **Musical Showdown**, configurar Play App Signing subiendo la clave propia del proyecto (`platforms/android/keystore/musical-showdown.jks` vía PEPK), crear suscripción `premium` (`mensual` 1,99 USD/mes y `anual` 14,99 USD/año + 7 días gratis), cuentas de prueba, subir `dist/MusicalShowdown-v1.34.aab` a prueba interna y luego prueba cerrada obligatoria de 14 días con 12+ testers (invitar 15–20).
+  - Actualizar `DESCARGA_ANDROID` en `docs/vincular/` al publicar en Play.
+  - Integrar **AdMob real** + consentimiento UMP (UE) y **compras nativas en Microsoft Store (PC)** (cuando soporte de Microsoft desbloquee el producto tipo Juego).
+- **Bloque 5 — Versión 2.0 y largo plazo (`🗓️ Al final`)**
+  - IA de reconocimiento de canto + servicio legal de letras/reconocimiento.
+  - Ampliar catálogo revisado hacia 100 canciones por género.
+  - Dos dispositivos etapas 2–4: animación reactiva al micrófono, Android TV, PC como control de TV y vinculación por internet con servidor.
+  - Mantenimiento menor: Edge en Playwright E2E, `npm audit` en `platforms/desktop`, Electron en dev.
+
+#### Detalle por app
+
 1. **App 1: demo** (Microsoft Store, gratis; solo Clásico; solo pop, rock y
-   reggaetón) — **EN PAUSA (usuario, 25-10-2026), es lo primero al retomar.**
-   Aprobada por el usuario; capturas de la ficha hechas (`tiendas/imagenes/demo/`,
-   con los íconos nuevos). **Siguiente paso al retomar:**
-   1. el usuario reserva "Musical Showdown Demo" en Partner Center (producto
-      nuevo, aparte de "Musical Showdown") y pasa su identidad (Package/Identity
-      Name, Publisher) y su Store ID (pregunta 5); guiarlo paso a paso;
-   2. crear `platforms/desktop/tienda-microsoft-demo.json` y poner `"microsoft-demo"`
-      en `tienda.js`; compilar `npm run build:store-demo`;
-   3. llenar la ficha con `TIENDAS.md` (sección "Demo gratis") y subir el `.appx`
-      y las capturas de PC.
+   reggaetón) — **EN ESPERA DE SOPORTE DE MICROSOFT (06-12-2026).**
+   - ✅ El paquete `.appx` v1.33.1.0 x64 pasó toda la validación técnica sin errores; 7 capturas de PC (1920 × 1080) listas en `tiendas/imagenes/demo/`.
+   - ⏸️ Rechazada por política **10.1.21**: Microsoft exige producto tipo **Juego** (no Aplicación). Bloqueo temporal de permisos de Microsoft Entra en Partner Center; ticket abierto con soporte.
+   - **Al desbloquear soporte (NO tocar identidad ni recompilar antes):** crear producto tipo Juego → actualizar `platforms/desktop/tienda-microsoft-demo.json` y `src/js/tienda.js` con la nueva identidad (la actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` quedará obsoleta) manteniendo `x64`, Desktop y `runFullTrust` → `npm run build:store-demo` → enviar a certificación. No se requiere ningún cambio de código del juego.
    - Catálogo de la demo (pop, rock, reggaetón): revisado contra las letras.
-   - cambiar "Muy pronto" por el enlace a la completa cuando exista;
+   - cambiar «Muy pronto» por el enlace `ms-windows-store://pdp/?productid=<Store ID completa>` cuando la completa esté publicada;
    - probar el `.exe` en otra PC (pregunta 12).
 2. **App 2: mía (propia)** (`build:personal`, todo desbloqueado, nunca se publica) —
    después de la demo. Es el `.exe` y el APK del usuario; sigue compilándose
@@ -191,11 +219,11 @@ cambio, se aplica a las tres apps y se pasa a la siguiente.
 - [x] `docs/vincular/` con el mismo estilo; el destino de descarga se cambia en dos variables (`DESCARGA_ANDROID`, `DESCARGA_OTROS`).
 
 **Falta**
-- [ ] 🟡 **Nombre del estudio o titular** y, si se quiere, dirección postal. Hoy dice «su desarrollador» y Colombia provisional (política sección 1 y términos «Ley aplicable»). Ideas habladas: nombre neutro para todos los proyectos, con juego de palabras y terminado en «Studio» (con o sin su nombre; Mikuiz, Lumbrix). Elegir uno y comprobar que esté libre (Play, Microsoft Store, GitHub, dominio).
+- [x] 🟡 **Titular y país legal (07-12-2026):** definido **Michael Steven Ruiz Diaz · Colombia** en `docs/privacidad/`, `docs/privacy/`, `TIENDAS.md` y `GOOGLE-PLAY.md`. Un nombre comercial de estudio libre de marcas (se descartó «Universal University» por riesgo de marca registrada con Universal) queda opcional para más adelante.
 - [ ] 🟡 **Revisión legal por una persona** (sobre todo antes de cobrar Premium): limitación de responsabilidad, ley aplicable y compras.
 - [ ] 🟢 **Revisión de la traducción al inglés** por una persona.
 - [ ] 🟢 Repasar `GOOGLE-PLAY.md` contra la Play Console real al abrirla (Google cambia las preguntas) y enlazar la política en cada ficha de tienda.
-- [ ] 🟢 La descripción de las tiendas dice «amigos y familia» pero el público es 13+: revisarla para no caer en la política de Familias de Play.
+- [x] 🟢 La descripción de las tiendas ya dice «con amigos y en reuniones» (07-12-2026), coherente con el público 13+ para no caer en la política de Familias de Play.
 - [ ] 🟡 **Al integrar AdMob:** ventana de consentimiento (UMP) para la UE, formularios de anuncios de Play y repetir la revisión de política y `TIENDAS.md`.
 - [ ] 🟢 Si se agrega análisis de uso, informes de fallos o un servidor propio: declararlo en la política y en Play.
 - [ ] 🟢 Al definir planes y precios de Premium: que `screens/premium.js` muestre precio, renovación y cómo cancelar, y que coincida con los términos.
@@ -220,10 +248,8 @@ cambio, se aplica a las tres apps y se pasa a la siguiente.
 > fueron quitando. Antes de agregarlas, **nueva revisión** de esas canciones y se
 > eligen **las mejores de las peores** (las menos problemáticas).
 
-- [ ] 🟡 Dividir el catálogo en dos: **base** (gratis/demo) y **Premium** (la base
-  más las quitadas). Falta decidir cómo se marca cada canción (`premium: true`
-  en `data/songs.js`, regla en `edicion.js`) y que la demo solo use la base.
-- [ ] 🟡 Revisar de nuevo y elegir las mejores de las quitadas. Lista de
+- [x] 🟡 Dividir el catálogo en dos: **base** (200 canciones limpias en gratis/demo) y **🔥 Modo sin filtro** (Premium/personal: 11 canciones con `sinFiltro: true` en `data/songs.js`, regla `puedeSinFiltro()` / `modoSinFiltroActivo()` en `edicion.js`; apagado por defecto, confirmación +18 la primera vez; implementado y EN PRUEBA el 07-12-2026).
+- [x] 🟡 Revisar de nuevo y elegir las mejores de las quitadas (aprobadas 11 el 07-12-2026: TQG, Provenza, Bichota, Despechá, Todo de Ti, Yonaguni, Mónaco, Callaíta, Te Boté, Feliz Cumpleaños Ferxxo y Los Infieles; descartadas las de narco/explícito). Lista original de
   quitadas (motivo): Safaera (explícita; sus palabras seguras eran genéricas);
   Sobredosis (drogas/adulto); Abusadora y Mamichula (sin letra); Los Infieles
   (coro de infidelidad); Bichota (sin palabra propia en el coro); La Bebé
@@ -240,8 +266,7 @@ cambio, se aplica a las tres apps y se pasa a la siguiente.
   canciones, las nuevas y las viejas de esos géneros). Hecho en `availableGenres()`
   de `data/songs.js` (`GENRES_DEMO`); la app propia y la oficial traen los 10.
   EN PRUEBA. `TIENDAS.md` ya dice "60 canciones en 3 géneros" para la demo.
-- [ ] 🟡 **Pregunta:** en la app oficial, ¿los 7 géneros extra son gratis o solo
-  con Premium?
+- [x] 🟡 **Pregunta (resuelta 03-12-2026):** en la app oficial, **los 7 géneros extra son solo de Premium** (Pop, Rock y Reggaetón son gratis; los otros 7 muestran `🔒 Premium` y abren la ventana de Premium; aplicado y en prueba).
 - Con el catálogo revisado (balada a urbano), el siguiente paso es la **app 2
   (propia)** y la **app 3 (oficial)**.
 
@@ -323,7 +348,22 @@ cambio, se aplica a las tres apps y se pasa a la siguiente.
 > Cambios terminados que se juntan para sacar una actualización notable
 > (instrucción 28). Al publicar, vaciar esta lista. Última versión: **1.33** (19-11-2026: direcciones al nuevo usuario de GitHub `mikeruiz64`; ver AUDITORIA-CAMBIOS.md).
 
-(Nada por ahora.)
+- **Confirmado el 03-12-2026 (listo para la próxima versión; sin publicar todavía):**
+  - **Recuperación automática de partida en curso** (`partidaGuardada.js`): guarda el estado tras cada cambio de pantalla en partida y muestra «Continuar partida» en el inicio (evita perder puntajes si Android cierra la WebView al abrir YouTube o si se recarga la web).
+  - **No repetir palabras recientes** (`gameLogic.js`): evita repetir cualquiera de las últimas 8 palabras en la misma partida, conservando el reparto 50/50 clave/compartida y los pesos.
+  - **Pantalla siempre encendida** (`FLAG_KEEP_SCREEN_ON` en `MainActivity.java` y Wake Lock API en `plataforma.js` durante partida y control).
+  - **Vínculo PC ↔ Celular más resistente** (`platforms/desktop/main.js`): latido ping/pong cada 8 s, reconexión inmediata con llave sin error «ocupado», timeout de handshake (5 s) y `maxPayload` de 64 KB.
+  - **Service Worker blindado** (`sw.js` v35): solo cachea respuestas `GET` válidas (`response.ok`, mismo origen).
+  - **Pagos pendientes y gracia offline** (`ComprasPlugin.java`, `compras.js`, `premium.js`): detecta compras `PENDING` (efectivo/OXXO/Efecty) con aviso claro y aplica ventana de gracia offline de 14 días.
+  - **Mejoras de conversión en la Demo y 7 géneros extra solo Premium** (`genres.js`, `modesManual.js`, `edicion.js`, `songs.js`, `compras.js`, `premium.js`): los 7 géneros extra son exclusivos de Premium en la app oficial (se muestran con `🔒 Premium` y abren Premium; en la demo con `🔒 Completa` y abren «Versión completa»).
+  - **Catálogo cuadrado a 200 canciones exactas** (`songs.js`): agregadas «Adiós Amor» (Christian Nodal, regional) y «Cuando Te Besé» (Becky G y Paulo Londra, urbano).
+- **Confirmado el 06-12-2026 (Bloque 2, listo para la próxima versión; sin publicar todavía):**
+  - **Calibrado dinámico de ruido ambiente** (`microfono.js`): mide 150 ms de ruido base antes de detectar voz (`umbralDinamico`, piso `0.04`, techo `0.22`).
+  - **Respuesta háptica en celular** (`haptica.js`, `AndroidManifest.xml` con `VIBRATE`, `settings.js`, `menu.js`, `round.js`, `control.js`, `gameLogic.js`): vibración al pulsar jugador, últimos 5 s, fin de tiempo, acierto y fallo; configurable en Ajustes («Vibración: Sí / No», solo en dispositivos con vibración).
+  - **Historial de partidas, récords locales y listas rápidas de jugadores** (`historial.js`, `historialModal.js`, `icons.js`, `iconosMaterial.js`, `menu.js`, `results.js`, `config/index.js`, `sw.js` v36): guarda las últimas 20 partidas y récords locales (botón `history` en inicio), y botón solo ícono de guardar en degradado a la derecha de «Jugadores» para guardar/cargar hasta 6 listas («Familia», «Amigos»…) con un toque en celular y PC.
+- **Confirmado el 07-12-2026 (Bloque 3, listo para la próxima versión; sin publicar todavía):**
+  - **🔥 Modo sin filtro (+18, solo Premium / personal)** (`edicion.js`, `compras.js`, `settings.js`, `songs.js`, `gameLogic.js`, `verify.js`, `menu.js`, `premium.js`, `iconosMaterial.js`, `iconosEmoji.js`, `styles.css`): interruptor en Ajustes con ícono de fuego (`local_fire_department` en tono naranja), apagado por defecto, confirmación +18 la primera vez, `🔒 Premium` en la versión gratis y oculto en la demo; suma las 11 canciones aprobadas (`sinFiltro: true`).
+  - **Política de privacidad, términos y textos de tiendas actualizados** (`docs/privacidad/`, `docs/privacy/`, `TIENDAS.md`, `GOOGLE-PLAY.md`): titular **Michael Steven Ruiz Diaz · Colombia**, datos locales del Bloque 2 reflejados, y copy alineado a 13+ («amigos y en reuniones»).
 
 ## 👤 Lo que tiene que hacer el usuario: cambio de usuario de GitHub (19-11-2026) ✅
 
@@ -492,7 +532,7 @@ cambio, se aplica a las tres apps y se pasa a la siguiente.
   de Google, invitadas desde la consola) y seguir 14 días. Quienes instalen
   la demo de la Microsoft Store **no cuentan**. Primero hay que pagar la
   cuenta de Google Play (25 USD).
-- [ ] 🔴 **Guardar una copia de la clave de firma de Android** (04-10-2026):
+- [x] 🔴 **Guardar una copia de la clave de firma de Android** (04-10-2026; **cerrado el 07-12-2026**, copia en la nube protegida con contraseña):
   **07-10-2026: el usuario ya subió una copia a la nube**; falta protegerla con
   contraseña (Almacén personal de OneDrive o un ZIP con 7-Zip y AES-256), porque
   `keystore.properties` guarda la contraseña de la clave en texto normal.

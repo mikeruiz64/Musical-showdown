@@ -1,6 +1,6 @@
 # Estado del proyecto — Musical Showdown
 
-> Foto del proyecto al **26-10-2026**. El detalle de cada cambio está en
+> Foto del proyecto al **07-12-2026**. El detalle de cada cambio está en
 > `AUDITORIA-CAMBIOS.md` y la lista completa de tareas, en `PENDIENTES.md`.
 > Si este resumen y esos archivos no coinciden, valen esos archivos.
 
@@ -26,13 +26,14 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
   canta. Si no, vuelve a la ronda. No graba.
 - Reloj grande, cuenta regresiva y puntos animados al responder.
 - Sonido propio (música y efectos CC0), animaciones y control con teclado.
+- **Auto-guardado y fiabilidad en fiesta (Bloque 2 confirmado el 06-12-2026, sin publicar todavía):** recuperación de partida en curso («Continuar partida» en el inicio), pantalla siempre encendida (`FLAG_KEEP_SCREEN_ON` en Android y Wake Lock en web/PC), sin repetir palabras en las últimas 8 rondas, latido (ping/pong) y reconexión inmediata en el vínculo PC↔celular, Service Worker v36 blindado, manejo de pagos pendientes (`PENDING`) con 14 días de gracia offline, 7 géneros extra exclusivos de Premium, calibrado dinámico de ruido ambiente en micrófono, respuesta háptica en celular (Ajustes → Vibración), historial/récords locales (botón de historial en inicio) y listas rápidas de jugadores en Configurar partida (botón solo ícono en degradado junto a «Jugadores», en celular y PC).
 
 **Canciones**
 - Catálogo **sin letras**: de cada canción se guarda solo el nombre, el
   artista, el género y palabras sueltas de su parte famosa.
   - Cada canción tiene una **palabra clave** y otras palabras compartidas.
   - La ronda es mitad palabra clave y mitad compartida.
-- **198 canciones en 10 géneros** (25-10-2026), apto para toda la familia.
+- **200 canciones base en 10 géneros** (actualizado 03-12-2026) + **11 éxitos en 🔥 Modo sin filtro (+18)** (confirmado el 07-12-2026: exclusivo de Premium/personal, apagado por defecto con confirmación +18 en Ajustes).
   - Los 10 géneros se revisaron contra las letras (palabras, vulgaridades y drogas).
   - **La demo solo trae pop, rock y reggaetón (60 canciones);** la app propia y la oficial traen los 10 (`GENRES_DEMO` en `data/songs.js`).
   - Las canciones quitadas por no ser familiares se anotan en `PENDIENTES.md` y volverán en Premium.
@@ -80,7 +81,7 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
   - cuenta creada y producto "Musical Showdown" reservado (Store ID
     `9PP0CFQWMWKT`);
   - el paquete `.appx` se arma con `npm run build:store-windows`.
-- **Demo para la Microsoft Store**, preparada (`npm run build:store-demo`):
+- **Demo para la Microsoft Store**, paquete validado técnicamente (`npm run build:store-demo`, v1.33.1.0 x64) y **en espera de soporte de Microsoft (06-12-2026)**: rechazada solo por política 10.1.21 (exige producto tipo **Juego**, no Aplicación); bloqueo de permisos de Microsoft Entra en Partner Center en revisión por soporte. Al desbloquearse, se actualizará la identidad (la actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` quedará obsoleta) y se recompilará el `.appx` sin cambios de código:
   - solo Clásico jugable;
   - Alternativo 1 con candado y la ventana "Versión completa" (también en
     Ajustes y en el podio);
@@ -94,7 +95,7 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
     compila;
   - ya está cómo se ve el juego con Premium: insignia ⭐ PREMIUM, "Premium
     activo" y Alternativo 2 con ⭐;
-  - `npm run android:release` genera también el `.aab`.
+  - `npm run android:release` genera también el `.aab`: ya está listo `dist/MusicalShowdown-v1.34.aab` (`versionCode` 35, firmado con la clave del proyecto) junto con las 6 capturas de celular (1080 × 2400) y `destacada-1024x500.png` actualizadas el **07-12-2026** para Google Play Console.
 - **Lugares para anuncios** reservados (solo celular, nunca en la ronda). Son
   invisibles hasta que haya anuncios.
 - **Versión personal** del dueño, con todo desbloqueado
@@ -104,16 +105,15 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
 
 - **Una sola app gratis con Premium adentro** en Google Play (sin demo aparte
   allí).
-  - **Gratis:** Clásico y Alternativo 1, con anuncios en el celular.
-  - **Premium:** Alternativo 2, escuchar el canto (y la futura IA), devolver relevos (botón ± de la ronda; usuario, 29-10-2026) y sin
-    anuncios.
-- **Precios confirmados:** 1,99 USD al mes o 14,99 USD al año, con 7 días
+  - **Gratis:** Clásico y Alternativo 1, con los **3 géneros base** (Pop, Rock en español y Reggaetón) y anuncios en el celular.
+  - **Premium:** **los 7 géneros extra** (Salsa, Balada, Cumbia, Bachata, Merengue, Regional mexicano y Trap y urbano; usuario, 03-12-2026), **🔥 Modo sin filtro (+18)** (11 éxitos sin censura activables en Ajustes; usuario, 07-12-2026), Alternativo 2, escuchar el canto (y la futura IA), devolver relevos (botón ± de la ronda; usuario, 29-10-2026) y sin anuncios.
+- **Precios confirmados (ratificados 03-12-2026, solo suscripción pensando en la IA v2.0):** 1,99 USD al mes o 14,99 USD al año, con 7 días
   gratis. Se ponen en la consola, por país; se sugiere más barato en
   Latinoamérica.
 - **Anuncios solo en el celular**, nunca en la PC ni durante la ronda.
 - **Galaxy Store descartada por ahora:** solo acepta empresas. Para Android
   se usa Google Play.
-- La **1.24 queda en GitHub** como versión completa.
+- La **1.24 queda en GitHub** como versión completa libre histórica. Al publicar en Google Play y Microsoft Store, las tiendas pasan a ser el canal oficial de Android/Windows (GitHub mantiene `.AppImage` de Linux, enlaces a tiendas, `docs/` y `avisos/avisos.json`; usuario, 03-12-2026).
 - **El juego nunca reproduce, descarga ni guarda música ni letras** de
   terceros. YouTube es solo un enlace, sin su logo.
 - **Forma de trabajo:**
@@ -151,14 +151,12 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
    - subir el paquete y llenar la ficha.
 
 **Cuidado al publicar la próxima versión completa:** sin Premium comprado,
-Alternativo 2 y escuchar el canto quedan bloqueados para todos. Avisarle al
+los 7 géneros extra, Alternativo 2, escuchar el canto y devolver relevos quedan bloqueados para todos. Avisarle al
 usuario antes de publicar.
 
 **Del usuario**
 - Las preguntas sin responder están en `PENDIENTES.md` (sección "Preguntas para el
   usuario"), junto con una mejora recomendada por publicación.
-- Proteger con contraseña la copia de la clave de firma (Almacén personal de
-  OneDrive o un ZIP cifrado).
 - Probar el `.AppImage` en su Linux y el `.exe` en otra PC.
 - Probar cantando de verdad los 3 segundos (puede hacer falta ajustar
   `UMBRAL_VOZ`).

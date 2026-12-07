@@ -27,7 +27,7 @@ export const EMOJI_A_ICONO = {
   "📲": ["send_to_mobile"], "📷": ["photo_camera"], "🔗": ["link"], "⏸": ["pause"], "⏸️": ["pause"],
   "✏️": ["edit"], "🎲": ["casino"], "🥇": ["military_tech", "mi-oro"], "🥈": ["military_tech", "mi-plata"],
   "🥉": ["military_tech", "mi-bronce"],
-  "✖️": ["cancel"], "🚩": ["flag"], // multiplicadores y puntaje objetivo (26-10-2026)
+  "✖️": ["cancel"], "🚩": ["flag"], "🔥": ["local_fire_department", "mi-fuego"], // multiplicadores, puntaje objetivo y Modo sin filtro
 };
 
 // Un emoji con sus modificadores (FE0F) y uniones (ZWJ), p. ej. "🙋‍♂️"

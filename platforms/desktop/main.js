@@ -96,9 +96,13 @@ function abrirVinculo() {
   if (servidor) return Promise.resolve(datosVinculo());
   return new Promise((resolve, reject) => {
     const http_ = http.createServer((_req, res) => { res.writeHead(404); res.end(); });
-    const wss = new WebSocketServer({ server: http_ });
+    const wss = new WebSocketServer({ server: http_, maxPayload: 64 * 1024 });
     wss.on("connection", (ws) => {
       let aceptado = false;
+      ws.vivo = true;
+      ws.on("pong", () => { ws.vivo = true; });
+      // Si no se autentica en 5 s, se cierra para no dejar conexiones colgadas.
+      const limite = setTimeout(() => { if (!aceptado) ws.terminate(); }, 5000);
       ws.on("message", (texto) => {
         let msg;
         try { msg = JSON.parse(texto); } catch { return; }
@@ -113,10 +117,18 @@ function abrirVinculo() {
             return;
           }
           if (cliente) {
-            ws.send(JSON.stringify({ tipo: "rechazado", motivo: "ocupado" }));
-            ws.close();
-            return;
+            // Si es el mismo celular reconectando con su llave tras perder señal, reemplaza el socket viejo.
+            if (conLlave) {
+              const anterior = cliente;
+              cliente = null;
+              anterior.terminate();
+            } else {
+              ws.send(JSON.stringify({ tipo: "rechazado", motivo: "ocupado" }));
+              ws.close();
+              return;
+            }
           }
+          clearTimeout(limite);
           aceptado = true;
           cliente = ws;
           if (traspaso) esperado = null;
@@ -127,19 +139,27 @@ function abrirVinculo() {
         avisar("vinculo:mensaje", msg);
       });
       ws.on("close", () => {
+        clearTimeout(limite);
         if (ws === cliente) {
           cliente = null;
           avisar("vinculo:estado", { conectado: false });
         }
       });
     });
+    // Latido cada 8 s: detecta cortes abruptos de Wi-Fi para liberar la sesión y permitir reconexión limpia.
+    const latido = setInterval(() => {
+      if (!cliente) return;
+      if (!cliente.vivo) { cliente.terminate(); return; }
+      cliente.vivo = false;
+      try { cliente.ping(); } catch { cliente.terminate(); }
+    }, 8000);
     const udp = dgram.createSocket({ type: "udp4", reuseAddr: true });
     udp.on("message", (texto, desde) => atenderUdp(texto, desde, udp));
     udp.on("error", (e) => console.warn("Vincular (UDP):", e.message));
     udp.bind(PUERTO_UDP);
     const escuchar = (p) => http_.listen(p, "0.0.0.0");
     http_.on("listening", () => {
-      servidor = { http: http_, wss, udp };
+      servidor = { http: http_, wss, udp, latido };
       llave = crypto.randomBytes(12).toString("hex");
       puerto = http_.address().port;
       nuevoCodigo();
@@ -148,7 +168,7 @@ function abrirVinculo() {
     });
     http_.on("error", (e) => {
       if (e.code === "EADDRINUSE" && !servidor) escuchar(0); // puerto ocupado: cualquiera libre
-      else reject(e);
+      else { clearInterval(latido); reject(e); }
     });
     escuchar(PUERTO);
   });
@@ -156,6 +176,7 @@ function abrirVinculo() {
 
 function cerrarVinculo() {
   if (!servidor) return;
+  clearInterval(servidor.latido);
   for (const ws of servidor.wss.clients) ws.close();
   servidor.wss.close();
   servidor.http.close();

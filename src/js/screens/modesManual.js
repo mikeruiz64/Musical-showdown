@@ -157,9 +157,9 @@ export function abrirVersionCompleta(nombre = "") {
   body.innerHTML = `<div class="version-completa-icono">${nombre ? "🔒" : "⭐"}</div>
     <p>${nombre ? `<b>${nombre}</b> está en la versión completa de Musical Showdown.` : "La versión completa de Musical Showdown trae:"}</p>
     <ul class="version-completa-lista">
-      <li>🎶 El modo <b>${modeName("alternativo1")}</b>, con reloj</li>
+      <li>🎶 El modo <b>${modeName("alternativo1")}</b>, con reloj y multiplicadores</li>
     </ul>
-    <p class="small-note">En esta demo puedes jugar el modo <b>${modeName("clasico")}</b>, Individual o en equipos, con todas las canciones.</p>
+    <p class="small-note">En esta demo puedes jugar el modo <b>${modeName("clasico")}</b>, Individual o en equipos, con 3 géneros (Pop, Rock en español y Reggaetón).</p>
     <p class="version-completa-pronto">Muy pronto en la Microsoft Store.</p>`;
   openSheet({ title: "Versión completa", body });
 }

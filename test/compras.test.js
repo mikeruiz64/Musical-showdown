@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { tieneCompra, ordenarPlanes, textoPeriodo, textoPrueba, _reiniciarPremium } from "../src/js/compras.js";
-import { modoBloqueado, escuchaCanto, conAnuncios, premiumActivo } from "../src/js/edicion.js";
+import { modoBloqueado, escuchaCanto, conAnuncios, premiumActivo, todosLosGeneros } from "../src/js/edicion.js";
 
 // Premium (usuario, 13-10-2026): una sola app gratis; la suscripción desbloquea
 // Alternativo 2, escuchar el canto y quita los anuncios.
@@ -12,6 +12,7 @@ test("sin Premium: Alternativo 2 y la escucha bloqueados, con anuncios en el cel
   assert.equal(tieneCompra("alternativo2"), false);
   assert.equal(modoBloqueado("alternativo2", "completa"), true);
   assert.equal(escuchaCanto("completa"), false);
+  assert.equal(todosLosGeneros("completa"), false, "los 7 géneros extra son solo de Premium");
   assert.equal(conAnuncios("completa", true), true);
 });
 
@@ -23,6 +24,8 @@ test("con Premium: todo desbloqueado y sin anuncios", () => {
   assert.equal(escuchaCanto("completa"), true);
   assert.equal(conAnuncios("completa", true), false);
   assert.equal(tieneCompra("relevos"), true, "Premium deja devolver relevos");
+  assert.equal(tieneCompra("generos"), true, "Premium abre los 7 géneros extra");
+  assert.equal(todosLosGeneros("completa"), true);
   assert.equal(tieneCompra("otra-cosa"), false, "solo lo que incluye Premium");
   _reiniciarPremium(false);
 });

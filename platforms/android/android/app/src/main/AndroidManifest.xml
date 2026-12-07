@@ -57,6 +57,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Respuesta háptica al pulsar jugador y marcar respuestas (permiso normal, no pide diálogo) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Usar como control (12-10-2026): la camara lee el QR de la PC; la conexion con la PC es dentro de la red Wi-Fi (ws://, sin cifrar, por eso usesCleartextTraffic) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />

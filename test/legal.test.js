@@ -24,9 +24,9 @@ test("la página en español y la inglesa tienen las mismas secciones, enlaces y
   assert.deepEqual(externos(en), externos(es), "mismos enlaces externos");
   const tablas = (h) => (h.match(/<tr>/g) || []).length;
   assert.equal(tablas(en), tablas(es));
-  // La fecha de "Última actualización" / "Last updated" es la misma (27 de octubre de 2026).
-  assert.match(es, /27 de octubre de 2026/);
-  assert.match(en, /October 27, 2026/);
+  // La fecha de "Última actualización" / "Last updated" es la misma (7 de diciembre de 2026).
+  assert.match(es, /7 de diciembre de 2026/);
+  assert.match(en, /December 7, 2026/);
 });
 
 test("cada página enlaza a la otra", () => {

@@ -12,6 +12,132 @@
 
 ---
 
+## 2026-12-07 — Bloque 4 (preparación Google Play Console): capturas v1.34, imagen destacada y `.aab` oficial firmado
+
+**Qué se hizo:** se preparó todo el material técnico y visual para crear y subir la app oficial en **Google Play Console** (sin tocar los paquetes ni la identidad de Microsoft Store Demo):
+1. **Capturas e imagen destacada actualizadas** (`tiendas/imagenes/celular-1-inicio.png` a `celular-6-podio.png` en 1080 × 2400 y `destacada-1024x500.png` en 1024 × 500): regeneradas con «Escenario nocturno», logo nuevo y `v1.34`, verificadas visualmente una por una.
+2. **Paquete oficial firmado de Google Play** (`node build/android-release.js`): subió `versionCode 34 → 35` y `versionName "1.33" → "1.34"` en `platforms/android/android/app/build.gradle`, generando `dist/MusicalShowdown-v1.34.aab` y `dist/MusicalShowdown-v1.34.apk` firmados con la clave del proyecto (SHA-256 `e0e0a02fde8d1be8bb9a7d7af7b7aae97aa43874bad4d59da848686b6ef5d730`).
+3. **Documentación y GitHub Pages al día:** se sincronizaron `TIENDAS.md`, `GOOGLE-PLAY.md` (incluyendo decisión de Play App Signing con clave propia, planes `mensual`/`anual` + 7 días gratis, `VIBRATE` y nota IARC de 🔥 Modo sin filtro), `PENDIENTES.md`, `ESTADO.md` y `AUDITORIA-CAMBIOS.md`, y se subió `main` (sin crear etiqueta `v1.34`) para publicar la política de privacidad actualizada en GitHub Pages.
+
+**Archivos:** `platforms/android/android/app/build.gradle`, `tiendas/imagenes/celular-1-inicio.png`..`celular-6-podio.png`, `tiendas/imagenes/destacada-1024x500.png`, `TIENDAS.md`, `GOOGLE-PLAY.md`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md` (y artefactos generados en `dist/`).
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (190/190 pruebas pasando), inspección visual de las 7 imágenes de Google Play, verificación de firma SHA-256 y `versionCode 35` en `android-release.js`.
+
+**Abierto:** configurar la app en **Google Play Console** (Play App Signing con clave propia vía PEPK, formularios, suscripción `premium`, subida de `dist/MusicalShowdown-v1.34.aab` a prueba interna y luego prueba cerrada de 14 días con 12+ probadores).
+
+---
+
+## 2026-12-07 — Bloque 3 confirmado: 🔥 Modo sin filtro (+18, solo Premium/personal) con 11 éxitos aprobados
+
+**Qué se hizo:** implementado y confirmado por el usuario («si, esta bien») el interruptor **🔥 Modo sin filtro** junto con 11 canciones curadas de las retiradas (TQG, Provenza, Bichota, Despechá, Todo de Ti, Yonaguni, Mónaco, Callaíta, Te Boté, Feliz Cumpleaños Ferxxo y Los Infieles). Bloque 3 cerrado; el proyecto pasa al **Bloque 4 (Google Play Console)**:
+1. **Ícono de fuego** (`local_fire_department` en `iconosMaterial.js` + `"🔥"` en `iconosEmoji.js` + `.mi-fuego` naranja-fuego en `styles.css`).
+2. **Reglas de edición y Premium** (`edicion.js` → `puedeSinFiltro`, `modoSinFiltroActivo`; `compras.js` → `"sinFiltro"`; `settings.js` → `sinFiltro: false` por defecto; listado en `screens/premium.js`). Oculto en la demo; en la versión completa gratis muestra `🔒 Premium` y abre la ventana de Premium; en Premium / personal permite activarlo con confirmación +18 la primera vez.
+3. **Catálogo filtrado** (`data/songs.js` → `cancionesActivas`; `gameLogic.js` y `screens/verify.js`): con el modo apagado usa exactamente las 200 canciones base limpias; encendido suma las 11 canciones `sinFiltro: true` (211 total).
+
+**Archivos:** `src/js/iconosMaterial.js`, `src/js/iconosEmoji.js`, `src/js/compras.js`, `src/js/edicion.js`, `src/js/settings.js`, `src/js/data/songs.js`, `src/js/gameLogic.js`, `src/js/screens/verify.js`, `src/js/screens/menu.js`, `src/js/screens/premium.js`, `src/css/styles.css`, `test/bloque3.test.js`, `test/seleccion.test.js`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (190/190 pruebas pasando). Recompiladas versiones personal y normal (PC y Android) sin tocar los paquetes de Microsoft Store.
+
+**Abierto:** que el usuario pruebe 🔥 Modo sin filtro en PC y celular; al confirmar se cierra el Bloque 3 y se pasa al Bloque 4 (Google Play Console).
+
+---
+
+## 2026-12-07 — Bloque 3: titular legal (Michael Steven Ruiz Diaz · Colombia), política actualizada y copy 13+ en tiendas
+
+**Qué se hizo:** se actualizaron `docs/privacidad/index.html` y `docs/privacy/index.html` (fecha 7 de diciembre de 2026) con el titular definitivo **Michael Steven Ruiz Diaz (Colombia)** y los datos locales del Bloque 2 (vibración, partida en curso, historial/récords, listas de jugadores). Se ajustaron `TIENDAS.md` y `GOOGLE-PLAY.md` cambiando «amigos y familia» por «amigos y en reuniones» para alinearlos con público 13+ y evitar la Política de Familias de Google Play. Se cerró el pendiente de copia cifrada del keystore de Android en `PENDIENTES.md` y `ESTADO.md`.
+
+**Archivos:** `docs/privacidad/index.html`, `docs/privacy/index.html`, `test/legal.test.js`, `TIENDAS.md`, `GOOGLE-PLAY.md`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm test` (incluyendo `test/legal.test.js`, que verifica coincidencia de secciones, enlaces, tablas y fecha entre español e inglés).
+
+**Abierto:** definir el nombre final y momento del interruptor 🔥 de canciones sin filtro en Premium, y luego avanzar al Bloque 4 (Google Play Console).
+
+---
+
+## 2026-12-06 — Bloque 2 completado y confirmado: calibrado dinámico de micrófono, vibración háptica, historial/récords y listas rápidas
+
+**Qué se hizo:** aprovechando la espera de soporte de Microsoft (Bloque 1), se implementaron y confirmaron («listo, me gusta») las mejoras de fiesta y calidad del Bloque 2 (sin tocar reglas de modos, identidad de Store ni catálogo):
+1. **Calibrado dinámico de ruido ambiente** (`src/js/microfono.js`): `umbralDinamico()` mide los primeros 150 ms de ruido base y ajusta el umbral entre `0.04` y `0.22` para evitar falsos disparos en fiestas con ruido.
+2. **Respuesta háptica en el celular** (`src/js/haptica.js`, `AndroidManifest.xml`, `settings.js`, `menu.js`, `round.js`, `control.js`, `gameLogic.js`): permiso normal `VIBRATE`, vibración al pulsar jugador, últimos 5 s, fin de tiempo y acierto/fallo, con interruptor «Vibración: Sí / No» en Ajustes (solo visible en dispositivos con vibración).
+3. **Historial de partidas y récords locales** (`src/js/historial.js`, `src/js/screens/historialModal.js`, `results.js`, `menu.js`, `state.js`, `icons.js`, `iconosMaterial.js`): guarda hasta 20 partidas localmente al llegar al podio y calcula récords (partidas, puntaje máximo, más victorias y Top MVP), accesible desde el botón de historial (`history` de Material Symbols, reloj con flecha) del inicio.
+4. **Listas rápidas de jugadores** (`src/js/historial.js`, `src/js/screens/config/index.js`, `players.js`, `styles.css`): botón solo ícono de guardar (`save`) en degradado violeta-rosa a la derecha de la cabecera «Jugadores» (tanto en celular como en escritorio) para guardar hasta 6 listas («Familia», «Amigos»…) y cargarlas con un toque.
+5. **Service Worker** (`src/sw.js` v36): agregados `haptica.js`, `historial.js` y `historialModal.js` a `ASSETS`.
+
+**Archivos:** `src/js/microfono.js`, `src/js/haptica.js`, `src/js/historial.js`, `src/js/screens/historialModal.js`, `src/js/settings.js`, `src/js/state.js`, `src/js/gameLogic.js`, `src/js/screens/menu.js`, `src/js/screens/results.js`, `src/js/screens/round.js`, `src/js/screens/control.js`, `src/js/screens/config/index.js`, `src/js/screens/config/players.js`, `src/css/styles.css`, `src/sw.js`, `platforms/android/android/app/src/main/AndroidManifest.xml`, `test/bloque2.test.js`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (186/186 pruebas pasando). Compilación en versión personal y normal (PC y Android) sin tocar los paquetes de Microsoft Store.
+
+**Abierto:** prueba y confirmación del Bloque 2 por el usuario; siguiente bloque listo cuando confirme: Bloque 3 (titular/estudio, catálogo Premium y copy 13+ para Google Play).
+
+---
+
+## 2026-12-06 — Microsoft Store Demo: validación técnica aprobada, rechazo solo por política 10.1.21 (tipo Juego)
+
+**Qué se hizo:** se registró el resultado de certificación de «Musical Showdown Demo» (`9NBLLWHPWS4K`): el paquete `.appx` v1.33.1.0 x64 **pasó toda la validación técnica sin errores**, pero fue rechazado por la **política 10.1.21** (Microsoft exige crearlo como producto tipo **Juego**, no Aplicación). Existe un bloqueo de permisos de Microsoft Entra en Partner Center para crear productos tipo Juego; ya se contactó a soporte de Microsoft. No se tocó código, identidad ni paquetes (a espera de la nueva identidad de Partner Center).
+
+**Archivos:** `PENDIENTES.md`, `ESTADO.md`, `TIENDAS.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** sin cambios de código ni compilación; identidad actual (`MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K`) marcada como próxima a quedar obsoleta cuando soporte habilite la creación del Juego.
+
+**Abierto:** respuesta de soporte de Microsoft para crear la Demo como Juego, actualizar `tienda-microsoft-demo.json` + `tienda.js` (manteniendo `x64`, Desktop y `runFullTrust`) y recompilar el `.appx`.
+
+---
+
+## 2026-12-03 — Bloque 1 (Fase 1A): re-empaquetado de la Demo como «Juego MSIX o PWA» (9NBLLWHPWS4K, v1.33.1.0, idioma es)
+
+**Qué se hizo:** la Demo se re-reservó en Partner Center como **Juego MSIX o PWA** (reemplazando la anterior `9NCL00XDGGM5` que era Aplicación). Se actualizó `platforms/desktop/tienda-microsoft-demo.json` (`MusicalShowdown.16080089EAC08`, `version: "1.33.1"`), se configuró `languages: ["es"]` y lectura de `datos.version` solo para la Store Demo en `build/build-desktop.js`, se actualizó `"microsoft-demo"` en `src/js/tienda.js` (`9NBLLWHPWS4K`) y `test/edicion.test.js`, dejando intacta la versión completa (`9PP0CFQWMWKT`).
+
+**Archivos:** `platforms/desktop/tienda-microsoft-demo.json`, `build/build-desktop.js`, `src/js/tienda.js`, `test/edicion.test.js`, `PENDIENTES.md`, `ESTADO.md`, `TIENDAS.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (182/182 pruebas). Recompilado `dist/store-demo/Musical Showdown.appx` e inspeccionado `AppxManifest.xml`.
+
+**Abierto:** Fase 1B — llenar el envío del Juego «Musical Showdown Demo» (`9NBLLWHPWS4K`) en Partner Center y enviar a certificación; luego Fase 2 (re-reservar la completa como Juego MSIX/PWA).
+
+---
+
+## 2026-12-03 — Bloque 1: paquete oficial Microsoft Store de la Demo (9NCL00XDGGM5) y capturas «Escenario nocturno»
+
+**Qué se hizo:** con la reserva de **«Musical Showdown Demo»** en Partner Center (Store ID `9NCL00XDGGM5`), se creó `platforms/desktop/tienda-microsoft-demo.json` (sin tocar `tienda-microsoft.json` de la completa `9PP0CFQWMWKT`), se actualizó `"microsoft-demo"` en `src/js/tienda.js`, se ajustó `test/edicion.test.js`, se compiló `npm run build:store-demo` (`dist/store-demo/Musical Showdown.appx`) y se regeneraron las 7 capturas de PC en 1920 × 1080 (`tiendas/imagenes/demo/pc-1-inicio.png` a `pc-7-generos.png`) con el diseño «Escenario nocturno».
+
+**Archivos:** `platforms/desktop/tienda-microsoft-demo.json`, `src/js/tienda.js`, `test/edicion.test.js`, `tiendas/imagenes/demo/pc-*.png`, `PENDIENTES.md`, `ESTADO.md`, `TIENDAS.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (182/182 pruebas). Inspeccionado `AppxManifest.xml` dentro de `dist/store-demo/Musical Showdown.appx`: `Name="MusicalShowdown.MusicalShowdownDemo"`, `Publisher="CN=A04D9DC2-B893-4863-911C-F1CFD8AB0407"`, `PublisherDisplayName="Musical Showdown"`, `DisplayName="Musical Showdown Demo"`, `Version="1.33.0.0"`, `Capabilities` solo `internetClient` y `runFullTrust`.
+
+**Abierto:** llenar el envío de «Musical Showdown Demo» en Microsoft Partner Center (subir `.appx`, 7 capturas PC, textos/IARC/privacidad) y enviar a certificación.
+
+---
+
+## 2026-12-03 — Bloque 0 confirmado, catálogo a 200 canciones y estrategia GitHub cerrada (listo para próxima versión)
+
+**Qué se hizo:** el usuario confirmó el Bloque 0 («bloque 0, bien»), aprobó 2 canciones nuevas para cuadrar el catálogo a **200 canciones exactas** («Adiós Amor» — Christian Nodal en regional; «Cuando Te Besé» — Becky G y Paulo Londra en urbano) y aprobó la estrategia profesional de GitHub al salir en tiendas (tiendas como canal oficial Android/Windows; GitHub conserva `v1.24` libre histórica, `.AppImage` Linux, enlaces a tiendas, `docs/` y `avisos/avisos.json`). El proyecto avanza al **Bloque 1 (Demo en Microsoft Store)**.
+
+**Archivos:** `src/js/data/songs.js`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (182/182 pruebas), `SONG_DB.length === 200`. Recompiladas versiones personal, demo y normal (PC y Android).
+
+**Abierto:** Bloque 1 — reservar «Musical Showdown Demo» en Microsoft Partner Center y pasar `Package/Identity Name`, `Publisher` y `Store ID`.
+
+---
+
+## 2026-12-03 — Mejoras de fiabilidad en fiesta, demo y compras (confirmadas en Bloque 0)
+
+**Qué se hizo:** mejoras técnicas y de experiencia acordes al proyecto, listas para probar en PC y celular (sin publicar):
+1. **Evitar palabras repetidas recientes** (`src/js/gameLogic.js`, `src/js/state.js`): `pickWeightedWord()` excluye las últimas 8 palabras usadas en la partida manteniendo el 50/50 clave/compartida y los pesos por canción, sin bloquear canciones.
+2. **Auto-guardado y recuperación de partida** (`src/js/partidaGuardada.js`, `router.js`, `screens/menu.js`, `screens/modals.js`): guarda la partida en curso en `localStorage` (vigencia 24 h) y muestra «Continuar partida» (con opción de descartar) en el inicio; se borra al llegar al podio o salir voluntariamente.
+3. **Pantalla siempre encendida** (`MainActivity.java` con `FLAG_KEEP_SCREEN_ON`; `plataforma.js` y `router.js` con Screen Wake Lock API en partida y modo control).
+4. **Vínculo PC ↔ Celular endurecido** (`platforms/desktop/main.js`): latido ping/pong cada 8 s, reconexión directa con la llave sin quedar atascado en «ocupado», timeout de handshake de 5 s y `maxPayload` de 64 KB.
+5. **Service Worker blindado** (`src/sw.js` v35): solo cachea respuestas `GET` del mismo origen con `response.ok` y agrega `partidaGuardada.js` a `ASSETS`.
+6. **Pagos pendientes y gracia offline** (`ComprasPlugin.java`, `src/js/compras.js`, `src/js/screens/premium.js`): informa cuando Google Play devuelve `PurchaseState.PENDING` y guarda timestamp con 14 días de gracia offline.
+7. **Demo pulida y 7 géneros extra solo en Premium** (`src/js/edicion.js`, `src/js/compras.js`, `src/js/data/songs.js`, `src/js/screens/config/genres.js`, `src/js/screens/modesManual.js`, `src/js/screens/premium.js`, `src/css/styles.css`): por decisión del usuario (03-12-2026), los 7 géneros extra (Salsa, Balada, Cumbia, Bachata, Merengue, Regional y Urbano) pasan a ser exclusivos de Premium en la app oficial (mostrando `🔒 Premium` en el mosaico y abriendo Premium; en la demo muestran `🔒 Completa` y abren «Versión completa»). También se organizaron todos los pendientes en un Mapa maestro de bloques ordenados (Bloques 0 a 5) en `PENDIENTES.md`.
+
+**Archivos:** `src/js/partidaGuardada.js`, `src/js/state.js`, `src/js/gameLogic.js`, `src/js/router.js`, `src/js/plataforma.js`, `src/js/compras.js`, `src/js/screens/menu.js`, `src/js/screens/modals.js`, `src/js/screens/modesManual.js`, `src/js/screens/premium.js`, `src/js/screens/config/genres.js`, `src/css/styles.css`, `src/sw.js`, `platforms/desktop/main.js`, `platforms/android/android/app/src/main/java/com/musicalshowdown/app/MainActivity.java`, `platforms/android/android/app/src/main/java/com/musicalshowdown/app/ComprasPlugin.java`, `test/partidaGuardada.test.js`, `ESTADO.md`, `PENDIENTES.md`, `AUDITORIA-CAMBIOS.md`.
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (182/182 pruebas pasando). Compiladas las versiones personal (PC y Android), demo (PC) y normal (PC y `dist/MusicalShowdown-PRUEBA.apk`). Instalada la versión personal en el Samsung A34 conectado por USB y abierto el `.exe` en Windows.
+
+**Abierto:** que el usuario pruebe en PC y celular, y confirme las decisiones del modelo de Premium antes de configurar Google Play Console.
+
+---
+
 ## 2026-11-20 — Cierre del cambio de usuario: cuenta maxy26 reservada y Play Console revisada
 
 **Qué se hizo:** el usuario creó la cuenta gratis `maxy26` (vacía) para que nadie tome el nombre viejo. Play Console:

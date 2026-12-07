@@ -13,10 +13,14 @@ import { abrirPremium } from "./premium.js";
 import { esAppInstalada, salirDeLaApp, abrirEnlace, paginaLegal, hayPantallaCompleta, ponerPantallaCompleta } from "../plataforma.js";
 import { puedeSerPantalla, puedeSerControl, controlConectado } from "../vinculo.js";
 import { espacioAnuncio } from "../anuncios.js";
-import { esDemo, modoBloqueado, modoOculto, premiumActivo } from "../edicion.js";
+import { esDemo, modoBloqueado, modoOculto, premiumActivo, puedeSinFiltro } from "../edicion.js";
 import { preguntarDesvincular } from "./control.js";
 import { abrirSeguirPartidaCelular, abrirEscanear } from "./vincular.js";
 import { TIPOS, cargarAvisos, avisosActuales, idsSinLeer, marcarLeidos, borrarAvisos, fechaRelativa } from "../avisos.js";
+import { cargarPartida, borrarPartidaGuardada, restaurarPartida, resumenPartida } from "../partidaGuardada.js";
+import { startTimer } from "../gameLogic.js";
+import { hayVibracion } from "../haptica.js";
+import { abrirHistorial } from "./historialModal.js";
 
 /**
  * Pantalla de inicio (rediseño elegido por el usuario el 01-10-2026; detalles
@@ -102,6 +106,7 @@ const SETTINGS = [
   { key: "music", title: "Música de fondo" },
   { key: "effects", title: "Efectos de sonido" },
   { key: "clock", title: "Sonido del reloj" },
+  { key: "haptics", title: "Vibración", soloSi: hayVibracion }, // solo en dispositivos con vibración (celular)
 ];
 
 /**
@@ -139,6 +144,13 @@ export function settingsBody() {
         <button type="button" data-step="1" aria-label="Más segundos">+</button>
       </div>
     </div>
+    ${esDemo() ? "" : `<div class="home-setting home-setting-fuego">
+      <h3>🔥 Modo sin filtro</h3>
+      ${puedeSinFiltro() ? `<div class="segmented" role="radiogroup" aria-label="Modo sin filtro">
+        <button type="button" role="radio" data-setting="sinFiltro" data-value="on">Sí</button>
+        <button type="button" role="radio" data-setting="sinFiltro" data-value="off">No</button>
+      </div>` : `<button type="button" class="setting-lock pressable" id="btn-sin-filtro-premium">🔒 Premium</button>`}
+    </div>`}
     ${controlConectado() ? `<button type="button" class="btn btn-secondary btn-block" id="btn-desvincular">📺 Desvincular de la PC</button>` : ""}
     ${esAppInstalada() ? `<button type="button" class="btn btn-danger btn-block home-exit" id="btn-exit">🚪 Salir del juego</button>` : ""}
     ${EDICION === "completa" || EDICION === "personal" ? `<button type="button" class="btn ${premiumActivo() ? "btn-premium-activo" : "btn-primary"} btn-block" id="btn-premium">${premiumActivo() ? "⭐ Premium activo" : "⭐ Premium"}</button>` : ""}
@@ -174,12 +186,14 @@ export function settingsBody() {
   body.querySelector("#btn-terminos").onclick = () => abrirEnlace(paginaLegal("parte-2")); // los términos son la Parte II de la misma página
   const completa = body.querySelector("#btn-completa");
   if (completa) completa.onclick = () => abrirVersionCompleta();
+  const sinFiltroLock = body.querySelector("#btn-sin-filtro-premium");
+  if (sinFiltroLock) sinFiltroLock.onclick = () => abrirPremium();
   const premium = body.querySelector("#btn-premium");
   if (premium) premium.onclick = () => abrirPremium();
   const salir = body.querySelector("#btn-exit");
   if (salir) salir.onclick = () => showConfirm({
     title: "¿Salir del juego?",
-    message: ["menu", "config"].includes(state.screen) ? "" : "Se perderá la partida en curso.",
+    message: ["menu", "config"].includes(state.screen) ? "" : "Tu partida quedará guardada para continuarla después.",
     yesText: "Sí, salir",
     noText: "No",
     onYes: salirDeLaApp,
@@ -207,6 +221,27 @@ export function settingsBody() {
       paint();
       return;
     }
+    if (k === "sinFiltro") {
+      const activar = !loadSettings().sinFiltro;
+      if (!activar) {
+        saveSetting({ sinFiltro: false });
+        paint();
+        showToast("Modo sin filtro desactivado");
+        return;
+      }
+      showConfirm({
+        title: "🔥 ¿Activar Modo sin filtro?",
+        message: "Incluye canciones populares con temáticas o letras para adultos (+18). ¿Confirmas que todos los jugadores son mayores de edad?",
+        yesText: "Sí, activar",
+        noText: "Cancelar",
+        onYes: () => {
+          saveSetting({ sinFiltro: true });
+          paint();
+          showToast("🔥 Modo sin filtro activado");
+        },
+      });
+      return;
+    }
     const on = !loadSettings()[k];
     saveSetting(on && (k === "music" || k === "effects") && volumen(k) === 0 ? { [k]: true, [k + "Vol"]: 50 } : { [k]: on });
     refreshMusic();
@@ -232,6 +267,9 @@ export function screenMenu() {
   // Por si se llega con un modo que no existe en este tipo de batalla.
   if (!modeAllowed(c.mode, c.battleType) || modoBloqueado(c.mode) || modoOculto(c.mode)) c.mode = "clasico";
 
+  const guardada = cargarPartida();
+  const resumenGuardada = guardada ? resumenPartida(guardada) : "";
+
   const root = el(`<div class="screen home">
     <header class="home-header">
       <div class="home-header-right">
@@ -239,6 +277,7 @@ export function screenMenu() {
         <button type="button" class="home-round-btn pressable" id="btn-settings" aria-label="Ajustes">${ICONS.settings()}</button>
       </div>
       <div class="home-header-right">
+        <button type="button" class="home-round-btn pressable" id="btn-history" aria-label="Historial y récords" title="Historial y récords">${ICONS.history()}</button>
         <button type="button" class="home-round-btn pressable" id="btn-notifications" aria-label="Notificaciones">${ICONS.bell()}<span class="aviso-globito" hidden></span></button>
         <button type="button" class="home-round-btn pressable" id="btn-help" aria-label="Cómo se juega">${ICONS.help()}</button>
       </div>
@@ -261,6 +300,13 @@ export function screenMenu() {
     </div>
 
     <div class="home-mode">
+      ${guardada ? `<div class="home-resume" id="home-resume">
+        <button type="button" class="home-resume-btn pressable" id="btn-resume">
+          <span class="home-resume-main">${ICONS.play(18)} Continuar partida</span>
+          <span class="home-resume-sub">${escapeHtml(resumenGuardada)}</span>
+        </button>
+        <button type="button" class="home-resume-discard pressable" id="btn-resume-discard" aria-label="Descartar partida guardada" title="Descartar partida guardada">✕</button>
+      </div>` : ""}
       <button type="button" class="home-wide-btn pressable" id="btn-modes"><span class="home-wide-icon">${ICONS.book()}</span>Modos de juego</button>
       <p class="home-mode-label" id="mode-label"></p>
       ${espacioAnuncio("inicio")}
@@ -332,11 +378,27 @@ export function screenMenu() {
     });
   };
 
+  // ---------- Continuar partida guardada (si la app se cerró en medio de una ronda) ----------
+  const btnResume = root.querySelector("#btn-resume");
+  if (btnResume && guardada) {
+    btnResume.onclick = () => {
+      if (!restaurarPartida(state, guardada)) return;
+      render();
+      if (state.screen === "round" && state.round.phase === "counting") startTimer();
+    };
+    root.querySelector("#btn-resume-discard").onclick = () => {
+      borrarPartidaGuardada();
+      root.querySelector("#home-resume")?.remove();
+      showToast("Partida guardada descartada");
+    };
+  }
+
   // ---------- Encabezado ----------
   root.querySelector("#btn-settings").onclick = () => openSheet({ title: "Ajustes", body: settingsBody(), side: "left" });
   // Dos dispositivos: el celular escanea la partida de la PC; la PC sigue una partida del celular
   const vincular = root.querySelector("#btn-vincular");
   if (vincular) vincular.onclick = () => (puedeSerPantalla() ? abrirSeguirPartidaCelular() : abrirEscanear());
+  root.querySelector("#btn-history").onclick = () => abrirHistorial();
   root.querySelector("#btn-notifications").onclick = () => {
     openSheet({ title: "Notificaciones", body: notificationsBody() });
     pintarGlobito(root);

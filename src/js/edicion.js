@@ -15,12 +15,13 @@
  */
 import { EDICION } from "./version.js";
 import { tieneCompra, esPremium } from "./compras.js";
+import { loadSettings } from "./settings.js";
 
 /** Modo que se puede jugar en la demo, y modo que la demo ni muestra. */
 export const MODOS_DEMO = ["clasico"];
 export const MODOS_OCULTOS_DEMO = ["alternativo2"];
 /** Lo que se cobra en la versión completa. */
-export const DE_PAGO = { modos: ["alternativo2"], voz: true, relevos: true };
+export const DE_PAGO = { modos: ["alternativo2"], voz: true, relevos: true, generos: true, sinFiltro: true };
 
 export function esDemo(edicion = EDICION) {
   return edicion === "demo";
@@ -53,6 +54,29 @@ export function ajustaRelevos(edicion = EDICION) {
   if (esDemo(edicion)) return false;
   if (edicion === "completa") return tieneCompra("relevos");
   return true;
+}
+
+/**
+ * ¿Están abiertos los 10 géneros (incluidos los 7 extra)? En la demo solo
+ * Pop, Rock y Reggaetón; en la versión completa, los 7 extra son de Premium
+ * (usuario, 03-12-2026); en la personal y desarrollo, los 10.
+ */
+export function todosLosGeneros(edicion = EDICION) {
+  if (esDemo(edicion)) return false;
+  if (edicion === "completa") return tieneCompra("generos");
+  return true;
+}
+
+/** ¿Puede activar 🔥 "Modo sin filtro" (+18)? Exclusivo de Premium (y copia personal/desarrollo; nunca en la demo). */
+export function puedeSinFiltro(edicion = EDICION) {
+  if (esDemo(edicion)) return false;
+  if (edicion === "completa") return tieneCompra("sinFiltro");
+  return true;
+}
+
+/** ¿Está realmente encendido 🔥 "Modo sin filtro" en esta copia? */
+export function modoSinFiltroActivo(edicion = EDICION, storage = globalThis.localStorage) {
+  return puedeSinFiltro(edicion) && Boolean(loadSettings(storage).sinFiltro);
 }
 
 /** ¿Esta edición lleva anuncios? Solo la versión completa en el celular, y sin Premium. */

@@ -16,6 +16,8 @@ const DEFAULTS = {
   music: true, // música de fondo
   effects: true, // clic de los botones (y futuros efectos especiales)
   clock: true, // tic-tac del reloj de la ronda
+  haptics: true, // vibración en el celular (pulsador, acierto, fallo y últimos 5 s)
+  sinFiltro: false, // 🔥 Modo sin filtro (+18, solo Premium/personal; siempre apagado por defecto)
   musicVol: 70, // volumen de la música (0 a 100; 0 es lo mismo que "No")
   effectsVol: 70, // volumen de los efectos (0 a 100)
   countdown: 3, // segundos de la cuenta antes de cada ronda (0 = No; si no, de 3 a 7)

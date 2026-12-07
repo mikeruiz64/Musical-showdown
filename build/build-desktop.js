@@ -68,7 +68,7 @@ let identidad = "";
 let DEMO_APPX = "";
 if (demo && targetName === "store") {
   const config = JSON.parse(fs.readFileSync(path.join(DESKTOP, "package.json"), "utf8")).build;
-  config.appx = { ...config.appx, displayName: "Musical Showdown Demo", capabilities: ["runFullTrust", "internetClient"] };
+  config.appx = { ...config.appx, displayName: "Musical Showdown Demo", languages: ["es"], capabilities: ["runFullTrust", "internetClient"] };
   const archivoConfig = path.join(require("os").tmpdir(), "musical-showdown-demo-builder.json");
   fs.writeFileSync(archivoConfig, JSON.stringify(config));
   DEMO_APPX = ` --config "${archivoConfig}"`;
@@ -80,8 +80,9 @@ if (targetName === "store") {
     ? JSON.parse(fs.readFileSync(archivo, "utf8"))
     : { identityName: "MusicalShowdown.Prueba", publisher: "CN=MusicalShowdownPrueba", publisherDisplayName: "Musical Showdown" };
   if (!fs.existsSync(archivo)) console.warn("⚠ Sin platforms/desktop/tienda-microsoft.json: paquete de PRUEBA (no se puede subir a la Store).");
-  // La Store pide una versión mayor en cada envío: la misma del juego (1.23 → 1.23.0)
-  identidad = ` -c.appx.identityName="${datos.identityName}" -c.appx.publisher="${datos.publisher}" -c.appx.publisherDisplayName="${datos.publisherDisplayName}" -c.extraMetadata.version=${androidVersion().name}.0${demo ? DEMO_APPX : ""}`;
+  // La Store pide una versión mayor en cada envío: opcionalmente fija en el JSON (ej. 1.33.1 → 1.33.1.0), si no la del juego
+  const versionStore = datos.version || `${androidVersion().name}.0`;
+  identidad = ` -c.appx.identityName="${datos.identityName}" -c.appx.publisher="${datos.publisher}" -c.appx.publisherDisplayName="${datos.publisherDisplayName}" -c.extraMetadata.version=${versionStore}${demo ? DEMO_APPX : ""}`;
 }
 // La copia personal se descomprime en otra carpeta: así puede abrirse junto a la normal
 const carpeta = personal ? ' -c.portable.unpackDirName=MusicalShowdownPersonal' : "";

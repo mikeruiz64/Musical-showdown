@@ -5,7 +5,7 @@ import { abrirEnlace } from "../plataforma.js";
 import { EDICION } from "../version.js";
 import { premiumActivo } from "../edicion.js";
 import {
-  comprasDisponibles, planesPremium, comprarPremium, revisarCompras,
+  comprasDisponibles, planesPremium, comprarPremium, revisarCompras, hayPagoPendiente,
   textoPeriodo, textoPrueba, ADMINISTRAR_SUSCRIPCION,
 } from "../compras.js";
 
@@ -16,6 +16,8 @@ import {
  * se puede comprar en la app de Android (compras.js).
  */
 const BENEFICIOS = [
+  ["🎵", "Los <b>7 géneros extra</b>: Salsa, Balada, Cumbia, Bachata, Merengue, Regional y Urbano"],
+  ["🔥", "<b>Modo sin filtro</b>: éxitos sin censura (+18) activables cuando quieras"],
   ["🎮", "Modo <b>Alternativo 2</b>: por equipos, tú eliges las reglas"],
   ["🎤", "El juego <b>escucha el canto</b> (y pronto, la IA que reconoce la canción)"],
   ["🔁", "<b>Devolver relevos</b> en los equipos (botón ± de la ronda)"],
@@ -52,11 +54,18 @@ export function abrirPremium({ alCerrar } = {}) {
 
   body.querySelector("#restaurar").onclick = async () => {
     const activo = await revisarCompras();
-    showToast(activo ? "✅ Premium activo" : "No se encontró una suscripción activa en esta cuenta de Google");
+    showToast(
+      activo ? "✅ Premium activo"
+        : hayPagoPendiente() ? "⏳ Tu pago está pendiente de confirmación en Google Play"
+          : "No se encontró una suscripción activa en esta cuenta de Google"
+    );
     if (activo) yaPremium();
   };
 
   if (premiumActivo()) { yaPremium(); return; }
+  if (hayPagoPendiente()) {
+    legal.textContent = "Tienes un pago pendiente de confirmación en Google Play. Premium se activará apenas se acredite.";
+  }
   if (!comprasDisponibles()) {
     planes.innerHTML = `<p class="premium-nota">📱 Por ahora, Premium se compra desde la app de Android (Google Play).</p>`;
     body.querySelector("#restaurar").hidden = true;
@@ -80,7 +89,12 @@ export function abrirPremium({ alCerrar } = {}) {
           cerrar();
         }
       } catch (e) {
-        if (e?.message !== "cancelada") showToast(e?.message === "ya-comprado" ? "Ya tienes Premium: toca «Restaurar compras»" : "No se pudo completar la compra");
+        if (e?.message === "pendiente") {
+          showToast("⏳ Pago pendiente: Premium se activará cuando Google Play lo confirme");
+          legal.textContent = "Tienes un pago pendiente de confirmación en Google Play. Premium se activará apenas se acredite.";
+        } else if (e?.message !== "cancelada") {
+          showToast(e?.message === "ya-comprado" ? "Ya tienes Premium: toca «Restaurar compras»" : "No se pudo completar la compra");
+        }
       } finally {
         b.disabled = false;
       }
