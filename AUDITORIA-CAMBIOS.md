@@ -12,6 +12,23 @@
 
 ---
 
+## 2026-12-09 — Bloque 1 (desbloqueado): Demo re-empaquetada como Juego «Musical Showdown Demo Game» (9MTX1WS8C5BB, v1.33.2.0)
+
+**Qué se hizo:** Microsoft Partner Center habilitó la creación del producto tipo **Juego** «Musical Showdown Demo Game» (Store ID **`9MTX1WS8C5BB`**), reemplazando el producto anterior tipo Aplicación (`9NBLLWHPWS4K`). Se actualizó la identidad y la versión para regenerar el paquete sin firmar:
+1. `platforms/desktop/tienda-microsoft-demo.json`: `identityName` → `MusicalShowdown.MusicalShowdownDemoGame`, `version` → `1.33.2` (`1.33.2.0` en `AppxManifest.xml`), manteniendo `publisher` (`CN=A04D9DC2-B893-4863-911C-F1CFD8AB0407`) y `publisherDisplayName` (`Musical Showdown`).
+2. `build/build-desktop.js`: `displayName` de la Demo → `"Musical Showdown Demo Game"` para coincidir con el nombre reservado en Partner Center (manteniendo `x64`, `Windows.Desktop`, `runFullTrust`, `internetClient` e idioma `es`).
+3. `src/js/tienda.js` y `test/edicion.test.js`: enlace `"microsoft-demo"` actualizado al nuevo Store ID `9MTX1WS8C5BB`.
+4. **Arte adicional de Juego y auditoría previa a certificación:** generados en `tiendas/imagenes/demo/store-art/` los 7 PNG de Partner Center (`box-art-1080x1080`, `box-art-2160x2160`, `poster-720x1080`, `poster-1440x2160`, `hero-1920x1080`, `hero-3840x2160` y `logo-300x300` transparente) y verificadas las 60 canciones demo, privacidad, enlaces externos y notas exactas de prueba.
+5. Documentación sincronizada (`TIENDAS.md`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md`).
+
+**Archivos:** `platforms/desktop/tienda-microsoft-demo.json`, `build/build-desktop.js`, `src/js/tienda.js`, `test/edicion.test.js`, `tiendas/imagenes/demo/store-art/*.png`, `TIENDAS.md`, `PENDIENTES.md`, `ESTADO.md`, `AUDITORIA-CAMBIOS.md` (y artefacto `dist/store-demo/Musical Showdown.appx`).
+
+**Verificación:** `npm run lint` (0 errores), `npm test` (190/190 pruebas pasando), compilación limpia `npm run build:store-demo` e inspección directa de `AppxManifest.xml` dentro de `dist/store-demo/Musical Showdown.appx` (`Name="MusicalShowdown.MusicalShowdownDemoGame"`, `Version="1.33.2.0"`, `DisplayName="Musical Showdown Demo Game"`, `x64`, `Windows.Desktop`, `runFullTrust`, sin `AppxSignature.p7x`).
+
+**Abierto:** subir `dist/store-demo/Musical Showdown.appx` al producto `9MTX1WS8C5BB` en Partner Center y enviar a certificación; continuar en paralelo con Google Play Console (Bloque 4).
+
+---
+
 ## 2026-12-07 — Bloque 4 (preparación Google Play Console): capturas v1.34, imagen destacada y `.aab` oficial firmado
 
 **Qué se hizo:** se preparó todo el material técnico y visual para crear y subir la app oficial en **Google Play Console** (sin tocar los paquetes ni la identidad de Microsoft Store Demo):

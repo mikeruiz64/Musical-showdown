@@ -33,10 +33,10 @@
 - **Bloque 0 — Validación de lo ya hecho (`✅ Confirmado`, 03-12-2026)**
   - ✅ Confirmado por el usuario («bloque 0, bien»): pantallas del rediseño «Escenario nocturno» y mejoras del 03-12-2026 (auto-guardado «Continuar partida», palabras sin repetir últimas 8, Wake Lock, latido en vínculo PC↔celular, SW v35, pagos pendientes/gracia offline y 7 géneros extra exclusivos de Premium).
   - *(Quedan solo pruebas en otros equipos cuando el usuario pueda: `.exe` en otra PC, `.AppImage` en Linux y cantar de verdad los 3 s para `UMBRAL_VOZ`.)*
-- **Bloque 1 — App 1: Demo en Microsoft Store (`⏸️ En espera de soporte de Microsoft`, 06-12-2026)**
-  - ✅ Catálogo cuadrado a **200 canciones exactas**, 7 capturas 1920 × 1080 («Escenario nocturno») listas y paquete `.appx` v1.33.1.0 x64 **pasó la validación técnica de Microsoft Store sin errores**.
-  - ⏸️ **Rechazada por política 10.1.21 (06-12-2026):** Microsoft exige publicarla como producto tipo **Juego**, no como Aplicación. Bloqueo de permisos de Microsoft Entra en cuenta individual en Partner Center; ya se escribió a soporte de Microsoft (`reportapp` y `ReportGames`) y se espera respuesta. La versión completa (`9PP0CFQWMWKT`, Fase 2) también deberá ser Juego.
-  - ⏳ **Al recibir respuesta de soporte (NO tocar identidad ni compilar paquetes antes):** crear el producto tipo **Juego** → Partner Center dará identidad nueva (`Identity Name`, `Publisher`, `PublisherDisplayName`, `Store ID`, PFN) → actualizar `platforms/desktop/tienda-microsoft-demo.json` (subiendo versión a `1.33.2.0` o superior) y `src/js/tienda.js` manteniendo `x64`, Desktop y `runFullTrust` → recompilar `npm run build:store-demo` → subir y enviar a certificación. *(La identidad actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` / PFN `MusicalShowdown.16080089EAC08_xqwhhnd6b7nsp` quedará obsoleta; no requiere ningún cambio de código del juego.)*
+- **Bloque 1 — App 1: Demo en Microsoft Store (`🚀 Paquete v1.33.2.0 listo para envío`, 09-12-2026)**
+  - ✅ **Desbloqueado en Partner Center (09-12-2026):** se eliminó el producto anterior tipo Aplicación (`9NBLLWHPWS4K`) y se creó el nuevo producto tipo **Juego**: **«Musical Showdown Demo Game»** (Store ID **`9MTX1WS8C5BB`**, identidad **`MusicalShowdown.MusicalShowdownDemoGame`**, PFN `MusicalShowdown.MusicalShowdownDemoGame_xqwhhnd6b7nsp`).
+  - ✅ Paquete sin firmar **`dist/store-demo/Musical Showdown.appx` (`v1.33.2.0`, `x64`, `Windows.Desktop`, `runFullTrust`, `DisplayName="Musical Showdown Demo Game"`, idioma `es`)** regenerado y verificado en `AppxManifest.xml`; `src/js/tienda.js`, `test/edicion.test.js` y `tiendas/imagenes/demo/` (7 capturas 1920 × 1080) actualizados.
+  - ⏳ **Siguiente paso inmediato:** subir `dist/store-demo/Musical Showdown.appx` al producto `9MTX1WS8C5BB` en Partner Center y enviar a certificación. *(La versión completa `9PP0CFQWMWKT`, Fase 2, también deberá crearse como Juego en su momento.)*
 - **Bloque 2 — Fiabilidad en fiesta y mejoras de calidad (`✅ Confirmado`, 06-12-2026)**
   - ✅ Confirmado por el usuario (03-12-2026): auto-guardado de partida («Continuar partida»), no repetir últimas 8 palabras, pantalla encendida (`Keep Screen On` / Wake Lock), latido y reconexión en vínculo LAN, Service Worker blindado.
   - ✅ Confirmado por el usuario (06-12-2026, «listo, me gusta»): calibrado dinámico de ruido ambiente en `microfono.js`, respuesta háptica/vibración en celular (`haptica.js`, permiso `VIBRATE`, ajuste «Vibración: Sí / No»), **Historial y récords locales** (`historial.js`, `historialModal.js`, ícono `history` en inicio) y **Listas rápidas de jugadores** (botón solo ícono de guardar en degradado a la derecha de «Jugadores», hasta 6 listas, en celular y PC).
@@ -60,10 +60,10 @@
 #### Detalle por app
 
 1. **App 1: demo** (Microsoft Store, gratis; solo Clásico; solo pop, rock y
-   reggaetón) — **EN ESPERA DE SOPORTE DE MICROSOFT (06-12-2026).**
-   - ✅ El paquete `.appx` v1.33.1.0 x64 pasó toda la validación técnica sin errores; 7 capturas de PC (1920 × 1080) listas en `tiendas/imagenes/demo/`.
-   - ⏸️ Rechazada por política **10.1.21**: Microsoft exige producto tipo **Juego** (no Aplicación). Bloqueo temporal de permisos de Microsoft Entra en Partner Center; ticket abierto con soporte.
-   - **Al desbloquear soporte (NO tocar identidad ni recompilar antes):** crear producto tipo Juego → actualizar `platforms/desktop/tienda-microsoft-demo.json` y `src/js/tienda.js` con la nueva identidad (la actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` quedará obsoleta) manteniendo `x64`, Desktop y `runFullTrust` → `npm run build:store-demo` → enviar a certificación. No se requiere ningún cambio de código del juego.
+   reggaetón) — **PAQUETE v1.33.2.0 LISTO PARA ENVÍO (09-12-2026).**
+   - ✅ Creado el producto tipo **Juego** «Musical Showdown Demo Game» (**`9MTX1WS8C5BB`** / `MusicalShowdown.MusicalShowdownDemoGame`) en Partner Center.
+   - ✅ Actualizados `platforms/desktop/tienda-microsoft-demo.json`, `build/build-desktop.js` (`DisplayName="Musical Showdown Demo Game"`), `src/js/tienda.js` y `test/edicion.test.js`, y regenerado `dist/store-demo/Musical Showdown.appx` (`v1.33.2.0`, `x64`, `Windows.Desktop`, `runFullTrust`, sin firmar) con `AppxManifest.xml` verificado. 7 capturas de PC (1920 × 1080) listas en `tiendas/imagenes/demo/`.
+   - ⏳ Subir `dist/store-demo/Musical Showdown.appx` a Partner Center (`9MTX1WS8C5BB`) y enviar a certificación.
    - Catálogo de la demo (pop, rock, reggaetón): revisado contra las letras.
    - cambiar «Muy pronto» por el enlace `ms-windows-store://pdp/?productid=<Store ID completa>` cuando la completa esté publicada;
    - probar el `.exe` en otra PC (pregunta 12).

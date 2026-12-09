@@ -68,7 +68,7 @@ let identidad = "";
 let DEMO_APPX = "";
 if (demo && targetName === "store") {
   const config = JSON.parse(fs.readFileSync(path.join(DESKTOP, "package.json"), "utf8")).build;
-  config.appx = { ...config.appx, displayName: "Musical Showdown Demo", languages: ["es"], capabilities: ["runFullTrust", "internetClient"] };
+  config.appx = { ...config.appx, displayName: "Musical Showdown Demo Game", languages: ["es"], capabilities: ["runFullTrust", "internetClient"] };
   const archivoConfig = path.join(require("os").tmpdir(), "musical-showdown-demo-builder.json");
   fs.writeFileSync(archivoConfig, JSON.stringify(config));
   DEMO_APPX = ` --config "${archivoConfig}"`;

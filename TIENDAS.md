@@ -126,12 +126,13 @@ En `tiendas/imagenes/` (actualizadas el 07-12-2026 con «Escenario nocturno», l
 
 | Campo | Valor |
 |---|---|
-| Nombre | Musical Showdown Demo |
-| Store ID | `9NBLLWHPWS4K` *(quedará obsoleto al recrear el producto como **Juego** tras respuesta de soporte de Microsoft, 06-12-2026)* |
-| Identidad | `MusicalShowdown.16080089EAC08` · PFN `MusicalShowdown.16080089EAC08_xqwhhnd6b7nsp` *(quedará obsoleta; esperar nueva identidad de Partner Center antes de cambiar `platforms/desktop/tienda-microsoft-demo.json`)* |
+| Nombre | Musical Showdown Demo Game |
+| Store ID | `9MTX1WS8C5BB` *(producto tipo **Juego**, creado el 09-12-2026 en reemplazo del anterior `9NBLLWHPWS4K`)* |
+| Identidad | `MusicalShowdown.MusicalShowdownDemoGame` · Publisher `CN=A04D9DC2-B893-4863-911C-F1CFD8AB0407` · PFN `MusicalShowdown.MusicalShowdownDemoGame_xqwhhnd6b7nsp` |
 | Qué trae | Modo Clásico (Individual o en equipos) con 60 canciones de 3 géneros (pop, rock en español y reggaetón). Alternativo 1 y los 7 géneros extra se ven con candado. Sin escuchar el canto, sin anuncios, sin compras. |
-| Paquete | `npm run build:store-demo` → `dist/store-demo/Musical Showdown.appx` (`Version="1.33.1.0"`, idioma único `es`) |
+| Paquete | `npm run build:store-demo` → `dist/store-demo/Musical Showdown.appx` (`Version="1.33.2.0"`, `x64`, `Windows.Desktop`, `runFullTrust`, idioma único `es`, sin firmar) |
 | Capturas | `tiendas/imagenes/demo/` (actualizadas 03-12-2026 con «Escenario nocturno»): `pc-1-inicio.png` a `pc-6-podio.png` y `pc-7-generos.png` (1920 × 1080). Para la Microsoft Store (Windows) subir estas 7 de **PC**. |
+| Arte de Juego | `tiendas/imagenes/demo/store-art/` (generado 09-12-2026 con `tiendas/logo/logo.svg` y «Escenario nocturno»): caja 1:1 (`1080×1080`, `2160×2160`), póster 2:3 (`720×1080`, `1440×2160`), hero 16:9 (`1920×1080`, `3840×2160`) y logo `300×300` transparente. |
 
 **Descripción corta:**
 > Demo gratis: ¡sale una palabra y gana quien cante primero una canción que la tenga!
@@ -150,9 +151,9 @@ En `tiendas/imagenes/` (actualizadas el 07-12-2026 con «Escenario nocturno», l
 > • Busca la canción por su nombre y escúchala en YouTube.
 > • Podio final, listo para compartir.
 >
-> ¿Quieres más? En la versión completa hay 10 géneros (salsa, balada, cumbia,
-> bachata, merengue, regional mexicano y trap y urbano), el modo Alternativo 1,
-> con reloj, y mucho más.
+> ¿Quieres más? Muy pronto llegará la versión completa con 10 géneros (salsa,
+> balada, cumbia, bachata, merengue, regional mexicano y trap y urbano), el modo
+> Alternativo 1 con reloj y mucho más.
 >
 > Sin cuentas, sin anuncios y sin compras. Funciona sin internet.
 

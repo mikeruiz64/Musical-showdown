@@ -41,7 +41,7 @@ test("desarrollo (src/ sin compilar): todo abierto y sin lugar para anuncios", (
 });
 
 test("la demo y la completa de la Microsoft Store tienen cada una su propio Store ID", () => {
-  assert.equal(tiendaActual("microsoft-demo")?.enlace, "https://apps.microsoft.com/detail/9NBLLWHPWS4K");
+  assert.equal(tiendaActual("microsoft-demo")?.enlace, "https://apps.microsoft.com/detail/9MTX1WS8C5BB");
   assert.equal(tiendaActual("microsoft")?.enlace, "https://apps.microsoft.com/detail/9PP0CFQWMWKT");
 });
 

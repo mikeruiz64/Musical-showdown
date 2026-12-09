@@ -14,10 +14,10 @@ export const TIENDAS = {
     enlace: "https://apps.microsoft.com/detail/9PP0CFQWMWKT", // Store ID de Partner Center
     corto: "Microsoft Store",
   },
-  // Demo gratis: otro producto de la Store (Juego MSIX/PWA, Store ID reservado el 03-12-2026).
+  // Demo gratis: producto tipo Juego en la Microsoft Store ("Musical Showdown Demo Game", 09-12-2026).
   "microsoft-demo": {
     nombre: "Microsoft Store",
-    enlace: "https://apps.microsoft.com/detail/9NBLLWHPWS4K",
+    enlace: "https://apps.microsoft.com/detail/9MTX1WS8C5BB",
     corto: "Microsoft Store",
   },
 };

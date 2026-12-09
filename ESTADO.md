@@ -81,7 +81,7 @@ preparando su llegada a las tiendas con un modelo **gratis + Premium**.
   - cuenta creada y producto "Musical Showdown" reservado (Store ID
     `9PP0CFQWMWKT`);
   - el paquete `.appx` se arma con `npm run build:store-windows`.
-- **Demo para la Microsoft Store**, paquete validado técnicamente (`npm run build:store-demo`, v1.33.1.0 x64) y **en espera de soporte de Microsoft (06-12-2026)**: rechazada solo por política 10.1.21 (exige producto tipo **Juego**, no Aplicación); bloqueo de permisos de Microsoft Entra en Partner Center en revisión por soporte. Al desbloquearse, se actualizará la identidad (la actual `MusicalShowdown.16080089EAC08` / `9NBLLWHPWS4K` quedará obsoleta) y se recompilará el `.appx` sin cambios de código:
+- **Demo para la Microsoft Store**, producto tipo **Juego** «Musical Showdown Demo Game» (**`9MTX1WS8C5BB`**, identidad `MusicalShowdown.MusicalShowdownDemoGame`) creado el **09-12-2026** y paquete `.appx` v1.33.2.0 x64 sin firmar (`npm run build:store-demo`) listo para subir a Partner Center:
   - solo Clásico jugable;
   - Alternativo 1 con candado y la ventana "Versión completa" (también en
     Ajustes y en el podio);
