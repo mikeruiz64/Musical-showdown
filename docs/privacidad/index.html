@@ -70,7 +70,7 @@
     <p class="marca">Musical Showdown</p>
     <h1>Privacidad y términos de uso</h1>
     <p class="sub">Qué información usa el juego, cómo la protegemos y las reglas para usarlo.</p>
-    <p class="meta"><span>Última actualización: 7 de diciembre de 2026</span><span>Dirigido a adolescentes y adultos</span><span><a href="../privacy/">English</a></span></p>
+    <p class="meta"><span>Última actualización: 14 de diciembre de 2026</span><span>Dirigido a adolescentes y adultos</span><span><a href="../privacy/">English</a></span></p>
   </div>
 </header>
 
@@ -90,7 +90,7 @@
       <ul>
         <li>No hay cuentas de usuario y no pedimos tu nombre, correo ni teléfono.</li>
         <li>Lo que escribes en el juego (nombres de jugadores, ajustes) se queda en tu dispositivo.</li>
-        <li>El micrófono, si lo usas, solo mide el volumen: no graba ni envía audio.</li>
+        <li>El micrófono, si lo usas, procesa el audio solo en tu dispositivo (medición de volumen e IA Musical Whisper local): nunca se guarda ni se envía tu voz a servidores.</li>
         <li>La cámara solo lee el código QR para vincular dispositivos.</li>
         <li>No vendemos tus datos ni los compartimos con fines comerciales.</li>
       </ul>
@@ -120,8 +120,8 @@
       <h3>2.1 Lo que se guarda en tu dispositivo</h3>
       <p>El juego guarda en tu propio dispositivo, y en ningún servidor nuestro:</p>
       <ul>
-        <li>Tus <strong>ajustes</strong>: sonido, animaciones, vibración y cuenta regresiva.</li>
-        <li>Los <strong>nombres de jugadores y equipos</strong>, las listas rápidas de jugadores, la <strong>partida en curso</strong> (por si se cierra la app) y el <strong>historial y récords locales</strong>.</li>
+        <li>Tus <strong>ajustes</strong>: sonido, idioma, animaciones, vibración, Modo sin filtro y cuenta regresiva.</li>
+        <li>Los <strong>nombres de jugadores y equipos</strong>, las listas rápidas de jugadores, tu <strong>catálogo personalizado de canciones</strong> (solo título, artista, género y palabra clave, sin letras), la <strong>partida en curso</strong> (por si se cierra la app) y el <strong>historial y récords locales</strong>.</li>
         <li>Los <strong>avisos</strong> que ya leíste.</li>
         <li>El <strong>estado de tu compra</strong> (si tienes Premium), para que el juego funcione sin internet.</li>
         <li>Si vinculaste un celular con una PC, la <strong>dirección de esa PC en tu red</strong> y una clave para reconectar.</li>
@@ -138,7 +138,7 @@
         <table>
           <thead><tr><th>Permiso</th><th>Para qué</th><th>Qué pasa con la información</th></tr></thead>
           <tbody>
-            <tr><td><strong>Micrófono</strong></td><td>Saber si alguien está cantando al tocar su nombre (función de pago, no está en la demo).</td><td>Solo se mide el volumen en el momento. No se graba, no se guarda y no se envía.</td></tr>
+            <tr><td><strong>Micrófono</strong></td><td>Saber si alguien está cantando y, si activas <strong>IA Musical</strong> (Premium, no está en la demo), transcribir localmente el fragmento cantado para identificar la canción.</td><td>Todo el audio se procesa en memoria dentro del dispositivo (con el modelo open source Whisper). No se guarda en disco ni se envía a ningún servidor.</td></tr>
             <tr><td><strong>Cámara</strong></td><td>Leer el código QR que muestra la PC para usar el celular como control.</td><td>La imagen se procesa en el momento dentro del dispositivo y no se guarda ni se envía.</td></tr>
             <tr><td><strong>Notificaciones</strong> (Android)</td><td>Avisarte de versiones nuevas y novedades importantes.</td><td>Ver el apartado 6 (Firebase).</td></tr>
             <tr><td><strong>Red local e internet</strong></td><td>Vincular dispositivos en tu Wi-Fi, mostrar avisos y abrir enlaces.</td><td>Ver los apartados 4 y 6.</td></tr>
@@ -166,7 +166,8 @@
       <ul>
         <li><strong>Firebase Cloud Messaging (Google)</strong>, solo en Android: envía las notificaciones. Google asigna a tu dispositivo un identificador de notificaciones, que no asociamos con tu identidad. Puedes desactivarlas en los ajustes de Android. <a href="https://policies.google.com/privacy?hl=es" rel="noopener">Política de privacidad de Google</a>.</li>
         <li><strong>GitHub</strong>: el juego consulta una página pública para mostrar avisos y versiones nuevas, como cualquier página web. No se envían datos personales. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Declaración de privacidad de GitHub</a>.</li>
-        <li><strong>YouTube</strong>: el botón para escuchar una canción abre la búsqueda en tu navegador. El juego no reproduce ni descarga música; lo que hagas en YouTube se rige por las políticas de YouTube y Google.</li>
+        <li><strong>YouTube</strong>: el botón para escuchar una canción abre la búsqueda en tu navegador y, si en Premium verificas una canción para añadirla a tu catálogo, el juego consulta únicamente el enlace o título público en YouTube (vía oEmbed o tu clave opcional de YouTube Data API v3). El juego no reproduce ni descarga música; lo que hagas en YouTube se rige por las políticas de YouTube y Google.</li>
+        <li><strong>Descarga única del modelo open source Whisper (solo si activas IA Musical en Premium)</strong>: el juego descarga una sola vez los archivos públicos del modelo (vía jsDelivr / Hugging Face) y los guarda en caché local para transcribir sin enviar tu voz a internet.</li>
         <li><strong>Google AdMob</strong>, cuando los anuncios estén activos (solo versión gratuita en Android): muestra anuncios no personalizados. Ver el apartado 8.</li>
         <li><strong>Tiendas</strong> (Microsoft Store, Google Play): si instalaste el juego desde una tienda, esta puede recopilar datos según su propia política.</li>
       </ul>
@@ -175,7 +176,7 @@
     </section>
 <section id="p-compras">
       <h2><span class="n">7</span>Compras dentro del juego</h2>
-      <p>Algunas funciones (como el modo Alternativo 2 y escuchar el canto) se desbloquean con una compra o suscripción. El pago lo procesa la tienda (Google Play o Microsoft Store): <strong>nosotros no recibimos ni guardamos tus datos de pago</strong>. El juego solo consulta a la tienda si la compra está activa.</p>
+      <p>Algunas funciones (como los 7 géneros extra, Alternativo 2, Modo sin filtro, mezclar idiomas, devolver relevos, sin anuncios e IA Musical) se desbloquean con una compra o suscripción Premium. El pago lo procesa la tienda (Google Play o Microsoft Store): <strong>nosotros no recibimos ni guardamos tus datos de pago</strong>. El juego solo consulta a la tienda si la compra está activa.</p>
     </section>
 <section id="p-anuncios">
       <h2><span class="n">8</span>Anuncios</h2>
